@@ -22,7 +22,7 @@ import androidx.appcompat.app.AppCompatActivity
  * Hosts the save-editor web UI (assets/editor.html, the same HTML/JS used in the
  * browser version) inside a WebView, and does real file I/O with the Storage
  * Access Framework instead of the browser's download/upload dance:
- *  - "Open save file" launches the system document picker once. After that the
+ *  - "Open archivo de guardado" launches the system document picker once. After that the
  *    picked file's URI permission is persisted, so the app can find and reopen
  *    the exact same file automatically the next time it's launched.
  *  - "Write changes" in the web UI writes the edited bytes straight back to
@@ -69,7 +69,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun launchPicker() {
-        // No MIME restriction: OoT3D save files have no fixed extension across every
+        // No MIME restriction: OoT3D archivo de guardados have no fixed extension across every
         // export tool, so a whitelist would just get in the way. Any single file works.
         openDocument.launch(arrayOf("*/*"))
     }
@@ -94,7 +94,7 @@ class MainActivity : AppCompatActivity() {
                 )
             }
             val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                ?: throw IllegalStateException("Could not open that file for reading.")
+                ?: throw IllegalStateException("No se pudo abrir ese archivo para leerlo.")
             currentUri = uri
             currentName = queryDisplayName(uri)
             pendingBytes = bytes
@@ -102,12 +102,12 @@ class MainActivity : AppCompatActivity() {
             fileLabel.text = currentName
             webView.evaluateJavascript("window.onFileReady && window.onFileReady();", null)
         } catch (e: Exception) {
-            Toast.makeText(this, "Couldn't open that file: ${e.message}", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "No se pudo abrir el archivo: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
 
     private fun queryDisplayName(uri: Uri): String {
-        var name = uri.lastPathSegment ?: "save file"
+        var name = uri.lastPathSegment ?: "archivo de guardado"
         try {
             contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
                 if (c.moveToFirst()) {
@@ -146,10 +146,10 @@ class MainActivity : AppCompatActivity() {
                 contentResolver.openOutputStream(uri, "wt")?.use { it.write(bytes) }
                     ?: return false
                 pendingBytes = bytes
-                runOnUiThread { Toast.makeText(this@MainActivity, "Saved to $currentName", Toast.LENGTH_SHORT).show() }
+                runOnUiThread { Toast.makeText(this@MainActivity, "Guardado en $currentName", Toast.LENGTH_SHORT).show() }
                 true
             } catch (e: Exception) {
-                runOnUiThread { Toast.makeText(this@MainActivity, "Couldn't save: ${e.message}", Toast.LENGTH_LONG).show() }
+                runOnUiThread { Toast.makeText(this@MainActivity, "No se pudo guardar: ${e.message}", Toast.LENGTH_LONG).show() }
                 false
             }
         }
