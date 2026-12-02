@@ -22,7 +22,7 @@ import androidx.appcompat.app.AppCompatActivity
  * Hosts the save-editor web UI (assets/editor.html, the same HTML/JS used in the
  * browser version) inside a WebView, and does real file I/O with the Storage
  * Access Framework instead of the browser's download/upload dance:
- *  - "Open archivo de guardado" launches the system document picker once. After that the
+ *  - "Open Save File" launches the system document picker once. After that the
  *    picked file's URI permission is persisted, so the app can find and reopen
  *    the exact same file automatically the next time it's launched.
  *  - "Write changes" in the web UI writes the edited bytes straight back to
@@ -69,7 +69,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun launchPicker() {
-        // No MIME restriction: OoT3D archivo de guardados have no fixed extension across every
+        // No MIME restriction: OoT3D save files have no fixed extension across every
         // export tool, so a whitelist would just get in the way. Any single file works.
         openDocument.launch(arrayOf("*/*"))
     }
