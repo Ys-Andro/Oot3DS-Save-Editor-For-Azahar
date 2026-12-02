@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OoT3D Save Editor</title>
+<title>OoT3D Editor de partidas</title>
 <style>
 :root{
   --bg:#0a1122; --bg2:#0f1a33; --panel:#131f3b; --panel2:#182648; --line:#3a4a72; --frame:rgba(214,178,92,.5);
@@ -66,7 +66,7 @@ h2 .off{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-spac
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem 1.1rem;margin-bottom:.3rem;}
 label{display:block;font-family:var(--disp);font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-dim);margin-bottom:.32em;}
 input[type=text],input[type=number],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:3px;color:var(--ink);padding:.5em .6em;font-family:var(--mono);font-size:.9rem;box-shadow:inset 0 2px 5px rgba(0,0,0,.35);}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:1px;}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold-bright);outline-desplazamiento:1px;}
 fieldset{border:1px solid var(--frame);border-radius:5px;padding:1rem 1.1rem 1.15rem;margin:1.5rem 0 0;background:rgba(0,0,0,.10);}
 legend{font-family:var(--disp);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-bright);padding:.15rem .9rem;border:1px solid var(--gold);border-radius:999px;background:var(--panel);}
 legend::before{content:"✦ ";} legend::after{content:" ✦";}
@@ -129,20 +129,20 @@ summary{cursor:pointer;font-family:var(--disp);font-size:.85rem;letter-spacing:.
 <body>
 <div class="wrap">
   <header class="masthead"><svg viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset="1" stop-color="#c9982f"/></linearGradient></defs><g fill="url(#tg)"><polygon points="50,4 73,44 27,44"/><polygon points="27,48 50,88 4,88"/><polygon points="73,48 96,88 50,88"/></g></svg>
-    <h1>Ocarina of Time 3D</h1><div class="tag">Save Editor</div><div class="orn">◆</div></header>
-  <p class="sub">Edit a real OoT3D save file right in your browser — rupees, hearts, keys, and even which individual Gold Skulltulas you've collected. Nothing you upload here leaves your computer.</p>
+    <h1>Ocarina del Tiempo 3D</h1><div class="tag">Editor de partidas</div><div class="orn">◆</div></header>
+  <p class="sub">Edita una partida de OoT3D directamente desde el navegador: rupias, corazones, llaves e incluso cada Skulltula dorada que hayas recogido. Los archivos que cargues nunca salen de tu dispositivo.</p>
 
   <ol class="steps">
-    <li><strong>Find the save file.</strong> In Azahar, right-click the game in your game list and look for something like <em>Open Save Data Location</em> — that opens a folder with your save file in it. Copy it somewhere easy to find, like your Desktop.</li>
-    <li><strong>Make a spare copy.</strong> Duplicate that file and rename the copy "backup" before you touch anything — if an edit ever goes wrong, this is how you undo it.</li>
-    <li><strong>Load it below</strong> and change whatever you like. Every field updates instantly and safely — you can't break anything just by typing.</li>
-    <li><strong>Download the edited file</strong> — it's saved as a new file, your original is never touched. Copy the new file into the save folder from step 1, <em>replacing</em> the original file there, then load your save in the game.</li>
+    <li><strong>Localiza el archivo de guardado.</strong> In Azahar, right-click the game in your game list and look for something like <em>Open Save Data Location</em> — that opens a folder with your save file in it. Copy it somewhere easy to find, like your Desktop.</li>
+    <li><strong>Crea una copia de respaldo.</strong> Duplica el archivo y cambia el nombre de la copia a «respaldo» antes de editarlo. Así podrás recuperar tu partida si algo sale mal.</li>
+    <li><strong>Cárgalo a continuación</strong> y modifica lo que necesites. Cada campo se actualiza al instante y de forma segura; escribir en ellos no altera el archivo original.</li>
+    <li><strong>Descarga el archivo editado</strong> — it's saved as a new file, your original is never touched. Copy the new file into the save folder from step 1, <em>replacing</em> the original file there, then load your save in the game.</li>
   </ol>
 
   <div class="card">
     <div class="dropzone" id="dz">
-      <p><strong>Click to choose a file</strong>, or drop it here.</p>
-      <p>The tool scans the whole file for save slots — it works whether you give it a single decrypted slot or the full save container.</p>
+      <p><strong>Toca para elegir un archivo</strong>, o suéltalo aquí.</p>
+      <p>La herramienta analiza todo el archivo para encontrar partidas. Funciona tanto con un bloque descifrado individual como con el contenedor completo de guardado.</p>
       <input type="file" id="file">
       <div class="filename" id="fname"></div>
     </div>
@@ -154,7 +154,7 @@ summary{cursor:pointer;font-family:var(--disp);font-size:.85rem;letter-spacing:.
   <div class="actions hidden" id="actions">
     <label class="confirmbox">
       <input type="checkbox" id="confirmBackup">
-      <span>I've kept a spare, unedited copy of my save file. I understand this button makes a brand-new file — my original stays exactly as it was, and I can go back to it anytime.</span>
+      <span>He guardado una copia de respaldo sin editar de mi partida. Entiendo que este botón crea un archivo nuevo; el original permanecerá intacto y podré recuperarlo cuando quiera.</span>
     </label>
     <button class="primary" id="download" disabled>Write changes &amp; download</button>
     <span class="status" id="status"></span>
@@ -171,10 +171,10 @@ let slots = [];          // {start, view, crcAlgo}
 const SLOT_LEN = 0x14D8;      // bytes checksummed
 const CHK_OFF  = 0x14D8;      // 2-byte checksum, stored reversed (byte-swapped)
 
-const DUNGEONS = ["Forest Temple","Fire Temple","Water Temple","Spirit Temple","Shadow Temple","Bottom of the Well","Gerudo Training Ground","Gerudo Fortress","Ganon's Castle"];
+const DUNGEONS = ["Templo del Bosque","Templo del Fuego","Templo del Agua","Templo del Espíritu","Templo de las Sombras","Fondo del Pozo","Campo de entrenamiento Gerudo","Fortaleza Gerudo","Castillo de Ganon"];
 const DUNGEON_KEY_OFF = [0xD7,0xD8,0xD9,0xDA,0xDB,0xDC,0xDF,0xE0,0xE1];
 const DUNGEON_ITEM_OFF = [0xC0,0xC1,0xC2,0xC3,0xC4,0xC5,0xC6,0xC7,0xC8,0xC9,0xCA];
-const DUNGEON_ITEM_NAMES = ["Deku Tree","Dodongo's Cavern","Jabu-Jabu's Belly","Forest Temple","Fire Temple","Water Temple","Spirit Temple","Shadow Temple","Bottom of the Well","Ice Cavern","Ganon's Castle"];
+const DUNGEON_ITEM_NAMES = ["Árbol Deku","Dodongo's Cavern","Panza de Jabu-Jabu","Templo del Bosque","Templo del Fuego","Templo del Agua","Templo del Espíritu","Templo de las Sombras","Fondo del Pozo","Caverna de Hielo","Castillo de Ganon"];
 // Each byte at 0xEB4-0xEC9 is a bitfield of collected Gold Skulltula tokens for one region.
 // Per-region totals below are sourced from published token-count guides and sum to the
 // documented 100 (44 dungeon + 56 overworld); some save bytes bundle a couple of small
@@ -183,41 +183,41 @@ const DUNGEON_ITEM_NAMES = ["Deku Tree","Dodongo's Cavern","Jabu-Jabu's Belly","
 // within a region isn't independently confirmed, so tokens are numbered generically —
 // but the total collected count per region, and overall, will be exactly right.
 const SKULL_REGIONS = [
-  {off:0xEB4, label:"Inside the Deku Tree", max:4},
+  {off:0xEB4, label:"Interior del Árbol Deku", max:4},
   {off:0xEB5, label:"Dodongo's Cavern", max:5},
-  {off:0xEB6, label:"Inside Jabu-Jabu's Belly", max:4},
-  {off:0xEB7, label:"Forest Temple", max:5},
-  {off:0xEB8, label:"Fire Temple", max:5},
-  {off:0xEB9, label:"Water Temple", max:5},
-  {off:0xEBA, label:"Spirit Temple", max:5},
-  {off:0xEBB, label:"Shadow Temple", max:5},
-  {off:0xEBC, label:"Bottom of the Well", max:3},
-  {off:0xEBD, label:"Ice Cavern", max:3},
-  {off:0xEBE, label:"Hyrule Field", max:2},
-  {off:0xEBF, label:"Lon Lon Ranch", max:4},
-  {off:0xEC0, label:"Kokiri Forest", max:3},
-  {off:0xEC1, label:"Lost Woods & Sacred Forest Meadow", max:4},
-  {off:0xEC2, label:"Market, Hyrule Castle & Ganon's Castle grounds", max:4},
-  {off:0xEC3, label:"Death Mountain (Trail, Crater & Goron City)", max:8},
-  {off:0xEC4, label:"Kakariko Village & Graveyard", max:8},
-  {off:0xEC5, label:"Zora's Domain, River & Fountain", max:8},
-  {off:0xEC6, label:"Lake Hylia", max:5},
-  {off:0xEC7, label:"Gerudo Valley", max:4},
-  {off:0xEC8, label:"Gerudo's Fortress", max:2},
-  {off:0xEC9, label:"Haunted Wasteland & Desert Colossus", max:4},
+  {off:0xEB6, label:"Interior de la Panza de Jabu-Jabu", max:4},
+  {off:0xEB7, label:"Templo del Bosque", max:5},
+  {off:0xEB8, label:"Templo del Fuego", max:5},
+  {off:0xEB9, label:"Templo del Agua", max:5},
+  {off:0xEBA, label:"Templo del Espíritu", max:5},
+  {off:0xEBB, label:"Templo de las Sombras", max:5},
+  {off:0xEBC, label:"Fondo del Pozo", max:3},
+  {off:0xEBD, label:"Caverna de Hielo", max:3},
+  {off:0xEBE, label:"Campo de Hyrule", max:2},
+  {off:0xEBF, label:"Rancho Lon Lon", max:4},
+  {off:0xEC0, label:"Bosque Kokiri", max:3},
+  {off:0xEC1, label:"Bosques Perdidos y Pradera del Bosque Sagrado", max:4},
+  {off:0xEC2, label:"Mercado, Castillo de Hyrule y alrededores del Castillo de Ganon", max:4},
+  {off:0xEC3, label:"Montaña de la Muerte (sendero, cráter y Ciudad Goron)", max:8},
+  {off:0xEC4, label:"Pueblo Kakariko y cementerio", max:8},
+  {off:0xEC5, label:"Dominio Zora, río y fuente", max:8},
+  {off:0xEC6, label:"Lago Hylia", max:5},
+  {off:0xEC7, label:"Valle Gerudo", max:4},
+  {off:0xEC8, label:"Fortaleza Gerudo", max:2},
+  {off:0xEC9, label:"Desierto encantado y Coloso del Desierto", max:4},
 ];
 // Current equipment is packed two-per-byte (low nibble / high nibble) — the standard
 // OoT equipment numbering. If an edit ever shows the wrong gear in-game, just reopen
 // this tool and switch it back.
-const SWORDS = ["None","Kokiri Sword","Master Sword","Biggoron's Sword"];
-const SHIELDS = ["None","Deku Shield","Hylian Shield","Mirror Shield"];
-const TUNICS = ["—","Kokiri Tunic","Goron Tunic","Zora Tunic"];
-const BOOTS = ["—","Kokiri Boots","Iron Boots","Hover Boots"];
+const SWORDS = ["Ninguno","Espada Kokiri","Espada Maestra","Espada de Biggoron"];
+const SHIELDS = ["Ninguno","Escudo Deku","Escudo hyliano","Escudo espejo"];
+const TUNICS = ["—","Túnica Kokiri","Túnica Goron","Túnica Zora"];
+const BOOTS = ["—","Botas Kokiri","Botas de hierro","Botas flotantes"];
 const QUEST_BYTES = [
-  {off:0xBC,label:"Medallions, Minuet & Bolero"},
+  {off:0xBC,label:"Medallones, Minueto y Bolero"},
   {off:0xBD,label:"Songs"},
-  {off:0xBE,label:"Song of Time/Storms, Spiritual Stones & Trade Items"},
-  {off:0xBF,label:"Heart Pieces"}
+  {off:0xBE,label:"Canción del Tiempo y de las Tormentas, piedras espirituales y objetos de intercambio"},
+  {off:0xBF,label:"Fragmentos de corazón"}
 ];
 
 // ---- Real OoT3D checksum algorithm (verified against actual save files) ----
@@ -268,7 +268,7 @@ function detectCrc(dv, start){
   const stored = dv.getUint16(start+CHK_OFF, true);
   buf[CHK_OFF] = 0; buf[CHK_OFF+1] = 0;
   const calc = realCrc16(buf);
-  return calc === stored ? {name:"CRC-16/ARC (verified)", calc} : null;
+  return calc === stored ? {name:"CRC-16/ARC (verificado)", calc} : null;
 }
 function writeCrc(dv, start){
   const buf = fileBytes.slice(start, start+0x14DC);
@@ -300,15 +300,15 @@ function su16(dv,o,v){dv.setUint16(o, Math.max(0,Math.min(65535,v|0)), LE);}
 
 
 // ================= Extended editors (inventory, gear, quest, flags, scenes, hex) =================
-const ITEM_NAMES={0:'Deku Stick',1:'Deku Nut',2:'Bomb',3:'Fairy Bow',4:'Fire Arrow',5:"Din's Fire",6:'Fairy Slingshot',7:'Fairy Ocarina',8:'Ocarina of Time',9:'Bombchu',10:'Hookshot',11:'Longshot',12:'Ice Arrow',13:"Farore's Wind",14:'Boomerang',15:'Lens of Truth',16:'Magic Beans',17:'Megaton Hammer',18:'Light Arrow',19:"Nayru's Love",20:'Empty Bottle',21:'Red Potion',22:'Green Potion',23:'Blue Potion',24:'Fairy',25:'Fish',26:'Lon Lon Milk',27:"Ruto's Letter",28:'Blue Fire',29:'Bug',30:'Big Poe',31:'Milk (half)',32:'Poe',33:'Weird Egg',34:'Chicken',35:"Zelda's Letter",36:'Keaton Mask',37:'Skull Mask',38:'Spooky Mask',39:'Bunny Hood',40:'Goron Mask',41:'Zora Mask',42:'Gerudo Mask',43:'Mask of Truth',44:'SOLD OUT',45:'Pocket Egg',46:'Pocket Cucco',47:'Cojiro',48:'Odd Mushroom',49:'Odd Potion',50:"Poacher's Saw",51:"Goron's Sword (broken)",52:'Prescription',53:'Eyeball Frog',54:'Eye Drops',55:'Claim Check'};
+const ITEM_NAMES={0:'Palo Deku',1:'Nuez Deku',2:'Bomba',3:'Arco de las Hadas',4:'Flecha de fuego',5:"Fuego de Din",6:'Tirachinas de las Hadas',7:'Ocarina de las Hadas',8:'Ocarina del Tiempo',9:'Bombchu',10:'Gancho',11:'Gancho largo',12:'Flecha de hielo',13:"Viento de Farore",14:'Bumerán',15:'Lupa de la Verdad',16:'Judías mágicas',17:'Martillo Megatón',18:'Flecha de luz',19:"Amor de Nayru",20:'Botella vacía',21:'Poción roja',22:'Poción verde',23:'Poción azul',24:'Hada',25:'Pez',26:'Leche Lon Lon',27:"Carta de Ruto",28:'Fuego azul',29:'Insecto',30:'Poe grande',31:'Milk (half)',32:'Poe',33:'Huevo extraño',34:'Gallina',35:"Carta de Zelda",36:'Máscara Keaton',37:'Máscara de calavera',38:'Máscara tenebrosa',39:'Máscara de conejo',40:'Máscara Goron',41:'Máscara Zora',42:'Máscara Gerudo',43:'Máscara de la Verdad',44:'AGOTADO',45:'Huevo de bolsillo',46:'Cuco de bolsillo',47:'Cojiro',48:'Hongo extraño',49:'Poción extraña',50:"Sierra del furtivo",51:"Espada Goron (rota)",52:'Receta',53:'Rana de ojos saltones',54:'Gotas para los ojos',55:'Vale de reclamación'};
 const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
-const INV_SLOTS=[['Deku Stick',[0]],['Deku Nut',[1]],['Bomb',[2]],['Bow',[3]],['Fire Arrow',[4]],["Din's Fire",[5]],['Slingshot',[6]],['Ocarina',[7,8]],['Bombchu',[9]],['Hookshot',[10,11]],['Ice Arrow',[12]],["Farore's Wind",[13]],['Boomerang',[14]],['Lens of Truth',[15]],['Magic Beans',[16]],['Megaton Hammer',[17]],['Light Arrow',[18]],["Nayru's Love",[19]],['Bottle 1',rng(20,32)],['Bottle 2',rng(20,32)],['Bottle 3',rng(20,32)],['Bottle 4',rng(20,32)],['Adult trade item',rng(45,55)],['Child trade item',rng(33,44)]];
+const INV_SLOTS=[['Palo Deku',[0]],['Nuez Deku',[1]],['Bomba',[2]],['Arco',[3]],['Flecha de fuego',[4]],["Fuego de Din",[5]],['Tirachinas',[6]],['Ocarina',[7,8]],['Bombchu',[9]],['Gancho',[10,11]],['Flecha de hielo',[12]],["Viento de Farore",[13]],['Bumerán',[14]],['Lupa de la Verdad',[15]],['Judías mágicas',[16]],['Martillo Megatón',[17]],['Flecha de luz',[18]],["Amor de Nayru",[19]],['Botella 1',rng(20,32)],['Botella 2',rng(20,32)],['Botella 3',rng(20,32)],['Botella 4',rng(20,32)],['Objeto de intercambio de adulto',rng(45,55)],['Objeto de intercambio de niño',rng(33,44)]];
 const FULL_INV=[0,1,2,3,4,5,6,8,9,11,12,13,14,15,16,17,18,19,21,22,23,26,55,44];
-const QUEST_ITEMS=[[0xBC,1,'Forest Medallion'],[0xBC,2,'Fire Medallion'],[0xBC,4,'Water Medallion'],[0xBC,8,'Spirit Medallion'],[0xBC,16,'Shadow Medallion'],[0xBC,32,'Light Medallion'],[0xBC,64,'Minuet of Forest'],[0xBC,128,'Bolero of Fire'],[0xBD,1,'Serenade of Water'],[0xBD,2,'Requiem of Spirit'],[0xBD,4,'Nocturne of Shadow'],[0xBD,8,'Prelude of Light'],[0xBD,16,"Zelda's Lullaby"],[0xBD,32,"Epona's Song"],[0xBD,64,"Saria's Song"],[0xBD,128,"Sun's Song"],[0xBE,1,'Song of Time'],[0xBE,2,'Song of Storms'],[0xBE,4,'Kokiri\'s Emerald'],[0xBE,8,"Goron's Ruby"],[0xBE,16,"Zora's Sapphire"],[0xBE,32,'Stone of Agony'],[0xBE,64,"Gerudo's Card"],[0xBE,128,'Gold Skulltula icon']];
-const EQUIP_OWNED=[[0xB6,1,'Kokiri Sword'],[0xB6,2,'Master Sword'],[0xB6,4,"Biggoron's Sword"],[0xB6,16,'Deku Shield'],[0xB6,32,'Hylian Shield'],[0xB6,64,'Mirror Shield'],[0xB7,1,'Kokiri Tunic'],[0xB7,2,'Goron Tunic'],[0xB7,4,'Zora Tunic'],[0xB7,16,'Kokiri Boots'],[0xB7,32,'Iron Boots'],[0xB7,64,'Hover Boots']];
-const UPGRADES=[['Quiver',0,7,['None','30 arrows','40 arrows','50 arrows']],['Bomb Bag',3,7,['None','20 bombs','30 bombs','40 bombs']],['Strength',6,7,['None','Goron Bracelet','Silver Gauntlets','Golden Gauntlets']],['Diving',9,7,['None','Silver Scale','Golden Scale']],['Wallet',12,3,['Child (99)','Adult (200)',"Giant's (500)","Tycoon's (999)"]],['Slingshot bag',14,7,['None','30 seeds','40 seeds','50 seeds']],['Deku Stick capacity',17,7,['None','10','20','30']],['Deku Nut capacity',20,7,['None','20','30','40']]];
-const DUNGEON_NAMES=["Deku Tree","Dodongo's Cavern","Jabu-Jabu's Belly","Forest Temple","Fire Temple","Water Temple","Spirit Temple","Shadow Temple","Bottom of the Well","Ice Cavern","Ganon's Tower"];
-const SCENE_NAMES={0:'Deku Tree',1:"Dodongo's Cavern",2:"Jabu-Jabu's Belly",3:'Forest Temple',4:'Fire Temple',5:'Water Temple',6:'Spirit Temple',7:'Shadow Temple',8:'Bottom of the Well',9:'Ice Cavern',10:"Ganon's Tower",11:'Gerudo Training Ground',12:"Thieves' Hideout",13:"Inside Ganon's Castle",16:'Treasure Box Shop',17:"Gohma's Lair",18:"King Dodongo's Lair",19:"Barinade's Lair",20:"Phantom Ganon's Lair",21:"Volvagia's Lair",22:"Morpha's Lair",23:"Twinrova's Lair",24:"Bongo Bongo's Lair",25:"Ganondorf's Lair",62:'Grottos',66:'Shooting Gallery',67:'Temple of Time',75:'Bombchu Bowling Alley',80:'House of Skulltula',81:'Hyrule Field',82:'Kakariko Village',83:'Graveyard',84:"Zora's River",85:'Kokiri Forest',86:'Sacred Forest Meadow',87:'Lake Hylia',88:"Zora's Domain",89:"Zora's Fountain",90:'Gerudo Valley',91:'Lost Woods',92:'Desert Colossus',93:"Gerudo's Fortress",94:'Haunted Wasteland',95:'Hyrule Castle',96:'Death Mountain Trail',97:'Death Mountain Crater',98:'Goron City',99:'Lon Lon Ranch',100:"Outside Ganon's Castle"};
+const QUEST_ITEMS=[[0xBC,1,'Medallón del Bosque'],[0xBC,2,'Medallón del Fuego'],[0xBC,4,'Medallón del Agua'],[0xBC,8,'Medallón del Espíritu'],[0xBC,16,'Medallón de las Sombras'],[0xBC,32,'Medallón de la Luz'],[0xBC,64,'Minueto del Bosque'],[0xBC,128,'Bolero del Fuego'],[0xBD,1,'Serenata del Agua'],[0xBD,2,'Réquiem del Espíritu'],[0xBD,4,'Nocturno de las Sombras'],[0xBD,8,'Preludio de la Luz'],[0xBD,16,"Nana de Zelda"],[0xBD,32,"Canción de Epona"],[0xBD,64,"Canción de Saria"],[0xBD,128,"Canción del Sol"],[0xBE,1,'Canción del Tiempo'],[0xBE,2,'Canción de las Tormentas'],[0xBE,4,'Esmeralda Kokiri'],[0xBE,8,"Rubí Goron"],[0xBE,16,"Zafiro Zora"],[0xBE,32,'Piedra de la Agonía'],[0xBE,64,"Credencial Gerudo"],[0xBE,128,'Icono de Skulltula dorada']];
+const EQUIP_OWNED=[[0xB6,1,'Espada Kokiri'],[0xB6,2,'Espada Maestra'],[0xB6,4,"Espada de Biggoron"],[0xB6,16,'Escudo Deku'],[0xB6,32,'Escudo hyliano'],[0xB6,64,'Escudo espejo'],[0xB7,1,'Túnica Kokiri'],[0xB7,2,'Túnica Goron'],[0xB7,4,'Túnica Zora'],[0xB7,16,'Botas Kokiri'],[0xB7,32,'Botas de hierro'],[0xB7,64,'Botas flotantes']];
+const UPGRADES=[['Carcaj',0,7,['Ninguno','30 flechas','40 flechas','50 flechas']],['Bolsa de bombas',3,7,['Ninguno','20 bombas','30 bombas','40 bombas']],['Fuerza',6,7,['Ninguno','Brazalete Goron','Guantes plateados','Guantes dorados']],['Buceo',9,7,['Ninguno','Escama plateada','Escama dorada']],['Cartera',12,3,['Niño (99)','Adulto (200)',"Gigante (500)","Magnate (999)"]],['Bolsa del tirachinas',14,7,['Ninguno','30 semillas','40 semillas','50 semillas']],['Capacidad de palos Deku',17,7,['Ninguno','10','20','30']],['Capacidad de nueces Deku',20,7,['Ninguno','20','30','40']]];
+const DUNGEON_NAMES=["Árbol Deku","Dodongo's Cavern","Panza de Jabu-Jabu","Templo del Bosque","Templo del Fuego","Templo del Agua","Templo del Espíritu","Templo de las Sombras","Fondo del Pozo","Caverna de Hielo","Torre de Ganon"];
+const SCENE_NAMES={0:'Árbol Deku',1:"Dodongo's Cavern",2:"Panza de Jabu-Jabu",3:'Templo del Bosque',4:'Templo del Fuego',5:'Templo del Agua',6:'Templo del Espíritu',7:'Templo de las Sombras',8:'Fondo del Pozo',9:'Caverna de Hielo',10:"Torre de Ganon",11:'Campo de entrenamiento Gerudo',12:"Escondite de los ladrones",13:"Interior del Castillo de Ganon",16:'Tienda de cofres del tesoro',17:"Guarida de Gohma",18:"Guarida del Rey Dodongo",19:"Guarida de Barinade",20:"Guarida de Phantom Ganon",21:"Guarida de Volvagia",22:"Guarida de Morpha",23:"Guarida de Twinrova",24:"Guarida de Bongo Bongo",25:"Guarida de Ganondorf",62:'Grutas',66:'Galería de tiro',67:'Templo del Tiempo',75:'Pista de bolos Bombchu',80:'Casa de las Skulltulas',81:'Campo de Hyrule',82:'Pueblo Kakariko',83:'Cementerio',84:"Río Zora",85:'Bosque Kokiri',86:'Pradera del Bosque Sagrado',87:'Lago Hylia',88:"Dominio Zora",89:"Fuente Zora",90:'Valle Gerudo',91:'Bosques Perdidos',92:'Coloso del Desierto',93:"Fortaleza Gerudo",94:'Desierto encantado',95:'Castillo de Hyrule',96:'Sendero de la Montaña de la Muerte',97:'Cráter de la Montaña de la Muerte',98:'Ciudad Goron',99:'Rancho Lon Lon',100:"Exterior del Castillo de Ganon"};
 
 
 // Story/event flags: gSaveContext.eventChkInf, one bit per event, 16 flags per word.
@@ -321,189 +321,189 @@ function evFlag(hex){
   return { o: 0xEEC + word*2 + (bit>=8?1:0), m: 1 << (bit%8) };
 }
 const STORY_FLAGS = [
-  {g:'Kokiri Forest & Lon Lon Ranch', items:[
-    [0x02,'Mido denied Deku Tree access',2],
-    [0x03,'Kokiri Forest introduction',1],
-    [0x04,'Kokiri Forest introduction',1],
-    [0x05,'Kokiri Forest introduction',1],
-    [0x07,'Set with the Kokiri Emerald, when the Deku Tree dies',2],
-    [0x09,'Set with the Kokiri Emerald, when the Deku Tree dies',2],
-    [0x0A,'Deku Tree death sequence',1],
-    [0x0B,'Deku Tree death sequence',1],
-    [0x0C,'Deku Tree death sequence',1],
-    [0x0F,'First arrival at Hyrule Field or Lon Lon Ranch',1],
-    [0x10,'Talked to Malon for the first time',2],
-    [0x11,'Early Malon/Talon dialogue',1],
-    [0x12,'Received the Weird Egg',2],
-    [0x13,'Talon woken at Hyrule Castle',2],
-    [0x14,'Talon returned from Hyrule Castle',2],
-    [0x15,'Talked to child Malon at the ranch',2],
-    [0x16,'Can learn Epona\'s Song',2],
-    [0x18,'Epona obtained',2],
-    [0x19,'Obtained Kokiri Emerald',2],
-    [0x1B,'Lon Lon Ranch progress',1],
-    [0x1C,'Spoke to Mido after the Deku Tree\'s death',1],
-    [0x1D,'Opened the Royal Family\'s Tomb (Sun\'s Song grave)',1],
-    [0x1E,'Cow-race unlocked (beat Ingo)',2],
+  {g:'Bosque Kokiri y Rancho Lon Lon', items:[
+    [0x02,'Mido impidió el acceso al Árbol Deku',2],
+    [0x03,'Introducción al Bosque Kokiri',1],
+    [0x04,'Introducción al Bosque Kokiri',1],
+    [0x05,'Introducción al Bosque Kokiri',1],
+    [0x07,'Se activa junto con la Esmeralda Kokiri cuando muere el Árbol Deku',2],
+    [0x09,'Se activa junto con la Esmeralda Kokiri cuando muere el Árbol Deku',2],
+    [0x0A,'Secuencia de la muerte del Árbol Deku',1],
+    [0x0B,'Secuencia de la muerte del Árbol Deku',1],
+    [0x0C,'Secuencia de la muerte del Árbol Deku',1],
+    [0x0F,'Primera llegada al Campo de Hyrule o al Rancho Lon Lon',1],
+    [0x10,'Habló con Malon por primera vez',2],
+    [0x11,'Diálogo inicial de Malon y Talon',1],
+    [0x12,'Recibió el Huevo extraño',2],
+    [0x13,'Despertó a Talon en el Castillo de Hyrule',2],
+    [0x14,'Talon regresó del Castillo de Hyrule',2],
+    [0x15,'Habló con Malon cuando era niño en el rancho',2],
+    [0x16,'Puede aprender la canción de Epona',2],
+    [0x18,'Obtuvo a Epona',2],
+    [0x19,'Obtuvo la Esmeralda Kokiri',2],
+    [0x1B,'Progreso del Rancho Lon Lon',1],
+    [0x1C,'Habló con Mido después de la muerte del Árbol Deku',1],
+    [0x1D,'Abrió la tumba de la familia real (tumba de la canción del Sol)',1],
+    [0x1E,'Carrera de vacas desbloqueada (derrotó a Ingo)',2],
   ]},
-  {g:'Jabu-Jabu\'s Belly & Zora\'s Domain', items:[
-    [0x20,'Hyrule Field / Zora\'s River progress',1],
-    [0x21,'Hyrule Field / Zora\'s River progress',1],
-    [0x22,'Hyrule Field / Zora\'s River progress',1],
-    [0x23,'Bombed open Dodongo\'s Cavern\'s entrance',1],
-    [0x25,'Used the Dodongo\'s Cavern blue warp (reward claimed)',1],
+  {g:'Panza de Jabu-Jabu y Dominio Zora', items:[
+    [0x20,'Progreso del Campo de Hyrule y del río Zora',1],
+    [0x21,'Progreso del Campo de Hyrule y del río Zora',1],
+    [0x22,'Progreso del Campo de Hyrule y del río Zora',1],
+    [0x23,'Abrió con bombas la entrada de la Caverna Dodongo',1],
+    [0x25,'Usó el portal azul de la Caverna Dodongo (recompensa obtenida)',1],
     [0x2A,'Dodongo\'s Cavern / Death Mountain progress',1],
     [0x2B,'Dodongo\'s Cavern / Death Mountain progress',1],
     [0x2C,'Dodongo\'s Cavern / Death Mountain progress',1],
     [0x2D,'Dodongo\'s Cavern / Death Mountain progress',1],
-    [0x2F,'Death Mountain Trail boulder cleared',1],
-    [0x30,'Spoke to a Zora guard',1],
-    [0x31,'Obtained Ruto\'s Letter',1],
-    [0x32,'Zora\'s Domain progress',1],
-    [0x33,'Gave letter to King Zora / King Zora moved',2],
-    [0x37,'Used the Jabu-Jabu\'s Belly blue warp',1],
-    [0x38,'Obtained the Silver Scale',1],
-    [0x39,'Zora\'s Domain ice block melted',1],
-    [0x3A,'Offered a fish to Jabu-Jabu',1],
-    [0x3B,'Began the Nabooru battle (Spirit Temple)',1],
-    [0x3C,'Finished the Nabooru battle (Spirit Temple)',1],
+    [0x2F,'Roca del sendero de la Montaña de la Muerte despejada',1],
+    [0x30,'Habló con un guardia Zora',1],
+    [0x31,'Obtuvo la carta de Ruto',1],
+    [0x32,'Progreso del Dominio Zora',1],
+    [0x33,'Entregó la carta al rey Zora / el rey Zora se movió',2],
+    [0x37,'Usó el portal azul de la Panza de Jabu-Jabu',1],
+    [0x38,'Obtuvo la escama plateada',1],
+    [0x39,'Derritió el bloque de hielo del Dominio Zora',1],
+    [0x3A,'Ofreció un pez a Jabu-Jabu',1],
+    [0x3B,'Comenzó la batalla contra Nabooru (Templo del Espíritu)',1],
+    [0x3C,'Terminó la batalla contra Nabooru (Templo del Espíritu)',1],
   ]},
-  {g:'Temple of Time, Master Sword & mid-game', items:[
-    [0x40,'Hyrule Castle / Kakariko progress',1],
-    [0x41,'Hyrule Castle / Kakariko progress',1],
-    [0x42,'Hyrule Castle / Kakariko progress',1],
-    [0x43,'Hyrule Castle / Kakariko progress',1],
-    [0x45,'Hyrule Castle / Zelda-related progress',1],
-    [0x48,'Castle escape / Ganondorf sequence progress',1],
-    [0x49,'Castle escape / Ganondorf sequence progress',1],
-    [0x4A,'Castle escape / Ganondorf sequence progress',1],
-    [0x4B,'Castle escape / Ganondorf sequence progress',1],
-    [0x4C,'Castle escape / Ganondorf sequence progress',1],
-    [0x4D,'Created Rainbow Bridge',2],
-    [0x4E,'Caught by castle guards (set but unused by the game)',2],
-    [0x4F,'Watched Sheik after pulling Master Sword',2],
-    [0x50,'Post-Master-Sword / early adult-timeline progress',1],
-    [0x51,'Post-Master-Sword / early adult-timeline progress',1],
-    [0x52,'Post-Master-Sword / early adult-timeline progress',1],
-    [0x54,'Kakariko Village (adult timeline) progress',1],
-    [0x55,'Referenced in the Master Sword pedestal actor\'s own logic',1],
-    [0x59,'Song-learning progress',1],
-    [0x5A,'Song-learning progress',1],
-    [0x5B,'Learned Song of Storms at the Windmill',1],
-    [0x5C,'Song-learning progress',1],
+  {g:'Templo del Tiempo, Espada Maestra y progreso intermedio', items:[
+    [0x40,'Progreso del Castillo de Hyrule y Kakariko',1],
+    [0x41,'Progreso del Castillo de Hyrule y Kakariko',1],
+    [0x42,'Progreso del Castillo de Hyrule y Kakariko',1],
+    [0x43,'Progreso del Castillo de Hyrule y Kakariko',1],
+    [0x45,'Progreso del Castillo de Hyrule y de Zelda',1],
+    [0x48,'Progreso de la huida del castillo y la secuencia de Ganondorf',1],
+    [0x49,'Progreso de la huida del castillo y la secuencia de Ganondorf',1],
+    [0x4A,'Progreso de la huida del castillo y la secuencia de Ganondorf',1],
+    [0x4B,'Progreso de la huida del castillo y la secuencia de Ganondorf',1],
+    [0x4C,'Progreso de la huida del castillo y la secuencia de Ganondorf',1],
+    [0x4D,'Creó el puente arcoíris',2],
+    [0x4E,'Capturado por los guardias del castillo (el juego lo activa, pero no lo utiliza)',2],
+    [0x4F,'Vio a Sheik después de extraer la Espada Maestra',2],
+    [0x50,'Progreso posterior a la Espada Maestra e inicio de la línea temporal de adulto',1],
+    [0x51,'Progreso posterior a la Espada Maestra e inicio de la línea temporal de adulto',1],
+    [0x52,'Progreso posterior a la Espada Maestra e inicio de la línea temporal de adulto',1],
+    [0x54,'Progreso de Kakariko en la línea temporal de adulto',1],
+    [0x55,'Referencia en la lógica interna del pedestal de la Espada Maestra',1],
+    [0x59,'Progreso de aprendizaje de canciones',1],
+    [0x5A,'Progreso de aprendizaje de canciones',1],
+    [0x5B,'Aprendió la canción de las Tormentas en el molino',1],
+    [0x5C,'Progreso de aprendizaje de canciones',1],
   ]},
-  {g:'Kakariko, Death Mountain & boss battles', items:[
-    [0x65,'Kakariko Village arrival progress',1],
-    [0x67,'Kakariko Village / Talon storyline progress',1],
-    [0x68,'Kakariko Village / Talon storyline progress',1],
-    [0x69,'Kakariko Village / Talon storyline progress',1],
-    [0x6A,'Talon woken in Kakariko',2],
-    [0x6B,'Talon returned from Kakariko',2],
-    [0x6E,'Death Mountain Crater / Fire Temple approach progress',1],
-    [0x6F,'Death Mountain Crater / Fire Temple approach progress',1],
-    [0x70,'Death Mountain Crater / Fire Temple approach progress',1],
-    [0x71,'Began King Dodongo battle',2],
-    [0x72,'Began the Barinade battle (Jabu-Jabu\'s Belly)',1],
-    [0x73,'Began the Phantom Ganon battle (Forest Temple)',1],
-    [0x74,'Began the Volvagia battle (Fire Temple)',1],
-    [0x75,'Began the Morpha battle (Water Temple)',1],
-    [0x76,'Began the Twinrova battle (Spirit Temple)',1],
-    [0x77,'Began Bongo Bongo battle',2],
-    [0x78,'Began Ganondorf battle',2],
+  {g:'Kakariko, Montaña de la Muerte y batallas contra jefes', items:[
+    [0x65,'Progreso de la llegada a Kakariko',1],
+    [0x67,'Progreso de la historia de Kakariko y Talon',1],
+    [0x68,'Progreso de la historia de Kakariko y Talon',1],
+    [0x69,'Progreso de la historia de Kakariko y Talon',1],
+    [0x6A,'Despertó a Talon en Kakariko',2],
+    [0x6B,'Talon regresó de Kakariko',2],
+    [0x6E,'Progreso del cráter de la Montaña de la Muerte y del acceso al Templo del Fuego',1],
+    [0x6F,'Progreso del cráter de la Montaña de la Muerte y del acceso al Templo del Fuego',1],
+    [0x70,'Progreso del cráter de la Montaña de la Muerte y del acceso al Templo del Fuego',1],
+    [0x71,'Comenzó la batalla contra el Rey Dodongo',2],
+    [0x72,'Comenzó la batalla contra Barinade (Panza de Jabu-Jabu)',1],
+    [0x73,'Comenzó la batalla contra Phantom Ganon (Templo del Bosque)',1],
+    [0x74,'Comenzó la batalla contra Volvagia (Templo del Fuego)',1],
+    [0x75,'Comenzó la batalla contra Morpha (Templo del Agua)',1],
+    [0x76,'Comenzó la batalla contra Twinrova (Templo del Espíritu)',1],
+    [0x77,'Comenzó la batalla contra Bongo Bongo',2],
+    [0x78,'Comenzó la batalla contra Ganondorf',2],
   ]},
-  {g:'Gerudo\'s Fortress & mask trades', items:[
-    [0x80,'Gerudo\'s Fortress / membership card progress',1],
-    [0x82,'Gerudo\'s Fortress progress',1],
-    [0x8C,'Paid back for the Keaton Mask',2],
-    [0x8D,'Another mask-trade repayment (Skull or Spooky Mask)',1],
-    [0x8E,'Another mask-trade repayment (Skull or Spooky Mask)',1],
-    [0x8F,'Paid back for the Bunny Hood',2],
-    [0x90,'Gerudo carpenter 1 rescued',2],
-    [0x91,'Gerudo carpenter 2 rescued',2],
-    [0x92,'Gerudo carpenter 3 rescued',2],
-    [0x93,'Gerudo carpenter 4 rescued',2],
-    [0x94,'Gerudo Training Ground / Desert Colossus progress',1],
-    [0x95,'Gerudo Training Ground / Desert Colossus progress',1],
-    [0x96,'Gerudo Training Ground / Desert Colossus progress',1],
-    [0x9C,'Spirit Temple / Desert Colossus progress',1],
+  {g:'Fortaleza Gerudo e intercambios de máscaras', items:[
+    [0x80,'Progreso de la Fortaleza Gerudo y de la tarjeta de miembro',1],
+    [0x82,'Progreso de la Fortaleza Gerudo',1],
+    [0x8C,'Pagó la Máscara Keaton',2],
+    [0x8D,'Otro pago de intercambio de máscaras (Máscara de calavera o Máscara tenebrosa)',1],
+    [0x8E,'Otro pago de intercambio de máscaras (Máscara de calavera o Máscara tenebrosa)',1],
+    [0x8F,'Pagó la Máscara de conejo',2],
+    [0x90,'Rescató al carpintero Gerudo 1',2],
+    [0x91,'Rescató al carpintero Gerudo 2',2],
+    [0x92,'Rescató al carpintero Gerudo 3',2],
+    [0x93,'Rescató al carpintero Gerudo 4',2],
+    [0x94,'Progreso del Campo de entrenamiento Gerudo y del Coloso del Desierto',1],
+    [0x95,'Progreso del Campo de entrenamiento Gerudo y del Coloso del Desierto',1],
+    [0x96,'Progreso del Campo de entrenamiento Gerudo y del Coloso del Desierto',1],
+    [0x9C,'Progreso del Templo del Espíritu y del Coloso del Desierto',1],
   ]},
-  {g:'Area entrance cutscenes', items:[
-    [0xA0,'Another area\'s first-entrance cutscene (same family as Deku Tree/Goron City/Temple of Time)',1],
-    [0xA1,'Another area\'s first-entrance cutscene',1],
-    [0xA3,'Another area\'s first-entrance cutscene',1],
-    [0xA4,'Another area\'s first-entrance cutscene',1],
-    [0xA5,'Another area\'s first-entrance cutscene',1],
-    [0xA6,'Goron City entrance cutscene seen',2],
-    [0xA7,'Temple of Time entrance cutscene seen (Sheik intro)',2],
-    [0xA8,'Deku Tree entrance cutscene seen',2],
-    [0xA9,'Learned the Song of Time',1],
-    [0xAA,'Another area\'s first-entrance cutscene',1],
-    [0xAC,'Another area\'s first-entrance cutscene',1],
-    [0xAD,'Another area\'s first-entrance cutscene',1],
+  {g:'Cinemáticas de entrada a las zonas', items:[
+    [0xA0,'Cinemática de primera entrada de otra zona (del mismo tipo que las del Árbol Deku, Ciudad Goron y Templo del Tiempo)',1],
+    [0xA1,'Cinemática de primera entrada de otra zona',1],
+    [0xA3,'Cinemática de primera entrada de otra zona',1],
+    [0xA4,'Cinemática de primera entrada de otra zona',1],
+    [0xA5,'Cinemática de primera entrada de otra zona',1],
+    [0xA6,'Vio la cinemática de entrada a Ciudad Goron',2],
+    [0xA7,'Vio la cinemática de entrada al Templo del Tiempo (presentación de Sheik)',2],
+    [0xA8,'Vio la cinemática de entrada del Árbol Deku',2],
+    [0xA9,'Aprendió la canción del Tiempo',1],
+    [0xAA,'Cinemática de primera entrada de otra zona',1],
+    [0xAC,'Cinemática de primera entrada de otra zona',1],
+    [0xAD,'Cinemática de primera entrada de otra zona',1],
   ]},
-  {g:'Trade sequence & misc late-game', items:[
-    [0xB0,'Biggoron\'s Sword adult trade sequence, step 1',1],
-    [0xB1,'Biggoron\'s Sword adult trade sequence, step 2',1],
-    [0xB2,'Biggoron\'s Sword adult trade sequence, step 3',1],
-    [0xB3,'Biggoron\'s Sword adult trade sequence, step 4',1],
-    [0xB4,'Biggoron\'s Sword adult trade sequence, step 5',1],
-    [0xB5,'Biggoron\'s Sword adult trade sequence, step 6',1],
-    [0xB6,'Biggoron\'s Sword adult trade sequence, step 7',1],
-    [0xB7,'Biggoron\'s Sword adult trade sequence, step 8',1],
-    [0xB8,'Biggoron\'s Sword adult trade sequence, step 9',1],
-    [0xB9,'Biggoron\'s Sword adult trade sequence, step 10',1],
-    [0xBA,'Child-era trade sequence or NPC dialogue progress',1],
-    [0xBB,'Child-era trade sequence or NPC dialogue progress',1],
-    [0xBC,'Child-era trade sequence or NPC dialogue progress',1],
-    [0xBD,'Child-era trade sequence or NPC dialogue progress',1],
-    [0xBE,'Child-era trade sequence or NPC dialogue progress',1],
-    [0xBF,'Child-era trade sequence or NPC dialogue progress',1],
-    [0xC0,'Late-game NPC dialogue progress',1],
-    [0xC1,'Late-game NPC dialogue progress',1],
-    [0xC3,'Late-game NPC dialogue progress',1],
-    [0xC4,'Returned to Temple of Time with all medallions (adult warp-in cutscene)',2],
-    [0xC5,'Ganon\'s Castle / ending-sequence progress',1],
-    [0xC6,'Ganon\'s Castle / ending-sequence progress',1],
-    [0xC7,'Ganon\'s Castle / ending-sequence progress',1],
-    [0xC8,'Ganon\'s Castle / ending-sequence progress',1],
-    [0xC9,'Ganon\'s Castle / ending-sequence progress',1],
+  {g:'Secuencia de intercambios y otros eventos del final del juego', items:[
+    [0xB0,'Intercambio adulto de la Espada de Biggoron, paso 1',1],
+    [0xB1,'Intercambio adulto de la Espada de Biggoron, paso 2',1],
+    [0xB2,'Intercambio adulto de la Espada de Biggoron, paso 3',1],
+    [0xB3,'Intercambio adulto de la Espada de Biggoron, paso 4',1],
+    [0xB4,'Intercambio adulto de la Espada de Biggoron, paso 5',1],
+    [0xB5,'Intercambio adulto de la Espada de Biggoron, paso 6',1],
+    [0xB6,'Intercambio adulto de la Espada de Biggoron, paso 7',1],
+    [0xB7,'Intercambio adulto de la Espada de Biggoron, paso 8',1],
+    [0xB8,'Intercambio adulto de la Espada de Biggoron, paso 9',1],
+    [0xB9,'Intercambio adulto de la Espada de Biggoron, paso 10',1],
+    [0xBA,'Progreso de intercambios de la etapa de niño o diálogos con personajes',1],
+    [0xBB,'Progreso de intercambios de la etapa de niño o diálogos con personajes',1],
+    [0xBC,'Progreso de intercambios de la etapa de niño o diálogos con personajes',1],
+    [0xBD,'Progreso de intercambios de la etapa de niño o diálogos con personajes',1],
+    [0xBE,'Progreso de intercambios de la etapa de niño o diálogos con personajes',1],
+    [0xBF,'Progreso de intercambios de la etapa de niño o diálogos con personajes',1],
+    [0xC0,'Progreso de diálogos con personajes del final del juego',1],
+    [0xC1,'Progreso de diálogos con personajes del final del juego',1],
+    [0xC3,'Progreso de diálogos con personajes del final del juego',1],
+    [0xC4,'Regresó al Templo del Tiempo con todos los medallones (cinemática de llegada como adulto)',2],
+    [0xC5,'Progreso del Castillo de Ganon y de la secuencia final',1],
+    [0xC6,'Progreso del Castillo de Ganon y de la secuencia final',1],
+    [0xC7,'Progreso del Castillo de Ganon y de la secuencia final',1],
+    [0xC8,'Progreso del Castillo de Ganon y de la secuencia final',1],
+    [0xC9,'Progreso del Castillo de Ganon y de la secuencia final',1],
   ]},
-  {g:'Frog choir & Skulltula House rewards', items:[
-    [0xD0,'Played songs for the frog choir',2],
-    [0xD1,'Played songs for the frogs: Zelda\'s Lullaby',2],
-    [0xD2,'Played songs for the frogs: Epona\'s Song',2],
-    [0xD3,'Played songs for the frogs: Sun\'s Song',2],
-    [0xD4,'Played songs for the frogs: Saria\'s Song',2],
-    [0xD5,'Played songs for the frogs: Song of Time',2],
-    [0xD6,'Played songs for the frogs: Song of Storms',2],
-    [0xDA,'House of Skulltula reward: 10 tokens',2],
-    [0xDB,'House of Skulltula reward: 20 tokens',2],
-    [0xDC,'House of Skulltula reward: 30 tokens',2],
-    [0xDD,'House of Skulltula reward: 40 tokens',2],
-    [0xDE,'House of Skulltula reward: 50 tokens',2],
+  {g:'Recompensas del coro de ranas y de la Casa de las Skulltulas', items:[
+    [0xD0,'Tocó canciones para el coro de ranas',2],
+    [0xD1,'Tocó la Nana de Zelda para las ranas',2],
+    [0xD2,'Tocó la canción de Epona para las ranas',2],
+    [0xD3,'Tocó la canción del Sol para las ranas',2],
+    [0xD4,'Tocó la canción de Saria para las ranas',2],
+    [0xD5,'Tocó la canción del Tiempo para las ranas',2],
+    [0xD6,'Tocó la canción de las Tormentas para las ranas',2],
+    [0xDA,'Recompensa de la Casa de las Skulltulas: 10 fichas',2],
+    [0xDB,'Recompensa de la Casa de las Skulltulas: 20 fichas',2],
+    [0xDC,'Recompensa de la Casa de las Skulltulas: 30 fichas',2],
+    [0xDD,'Recompensa de la Casa de las Skulltulas: 40 fichas',2],
+    [0xDE,'Recompensa de la Casa de las Skulltulas: 50 fichas',2],
   ]},
 ];
 function storyPanel(root,mk,fset,rd,wr,redraw){
-  const f=fset('Story Progress — every documented event flag',
-    'All 145 event flags from the game\'s own decompiled source (gSaveContext.eventChkInf), grouped by area and numbered by their hex flag ID. Plain labels are confirmed by the decomp project\'s own source comments. Labels tagged <span class="guess">GUESS</span> are my own inference from neighboring flags, game order, or partial evidence — not confirmed, a starting point only. This only sets progress flags; it never removes anything you already have.');
+  const f=fset('Progreso de la historia: todos los indicadores de eventos documentados',
+    'Los 145 indicadores de eventos proceden del código descompilado del propio juego (gSaveContext.eventChkInf). Están agrupados por zona e identificados con su número hexadecimal. Los nombres sin etiqueta están confirmados por los comentarios del proyecto de descompilación. Los que llevan la etiqueta <span class="guess">SUPOSICIÓN</span> son interpretaciones basadas en indicadores cercanos, el orden de los acontecimientos o pruebas parciales; no están confirmados y solo sirven como punto de partida. Esta sección únicamente activa indicadores de progreso, nunca elimina los que ya tienes.');
   const cb=(p,label,hex)=>{const {o,m}=evFlag(hex);const l=mk('label','xchk');const i=mk('input');i.type='checkbox';i.checked=(rd(o)&m)!==0;
-    i.onchange=()=>{wr(o, i.checked ? (rd(o)|m) : (rd(o)&~m));};const t=mk('span');t.innerHTML=label;l.append(i,t);p.appendChild(l);return i;};
+    i.onchange=()=>{wr(o, i.checked ? (rd(o)|m) : (rd(o)&~m));};const t=mk('span');t.innerHTML=label;l.append(i,t);p.appendNiño(l);return i;};
   const hero=mk('div','herofix');
-  hero.innerHTML='<b>Fix: door to the Master Sword keeps replaying Sheik\u2019s cutscene</b><p class="help" style="margin:.3em 0 .6em">Sets flag <code>0x4F</code> plus the Temple of Time entrance-cutscene flag <code>0xA7</code> \u2014 both confirmed by name in the game\u2019s own decompiled source.</p>';
-  const btn=mk('button','qbtn','Mark Master Sword sequence as already seen');btn.type='button';
+  hero.innerHTML='<b>Corrección: la puerta de la Espada Maestra vuelve a reproducir la cinemática de Sheik\u2019s cutscene</b><p class="help" style="margin:.3em 0 .6em">Sets flag <code>0x4F</code> plus the Templo del Tiempo entrance-cutscene flag <code>0xA7</code> \u2014 both confirmed by name in the game\u2019s own decompiled source.</p>';
+  const btn=mk('button','qbtn','Marcar la secuencia de la Espada Maestra como vista');btn.type='button';
   btn.onclick=()=>{[0x4F,0xA7].forEach(h=>{const{o,m}=evFlag(h);wr(o,rd(o)|m);});redraw();};
   hero.appendChild(btn);f.appendChild(hero);
 
   STORY_FLAGS.forEach(({g,items})=>{
     const named = items.filter(x=>x[2]===2).length; const guessed = items.filter(x=>x[2]===1).length;
-    const det=mk('details'); det.appendChild(mk('summary',0,`${g} <span class="cnt">(${items.length} flags — ${named} named, ${guessed} guessed)</span>`));
-    const bar=mk('div','quickrow'); const allBtn=mk('button','maxbtn','All'),noneBtn=mk('button','maxbtn','None');
+    const det=mk('details'); det.appendNiño(mk('summary',0,`${g} <span class="cnt">(${items.length} indicadores: ${named} confirmados, ${guessed} estimados)</span>`));
+    const bar=mk('div','quickrow'); const allBtn=mk('button','maxbtn','Todo'),noneBtn=mk('button','maxbtn','Ninguno');
     allBtn.type=noneBtn.type='button'; bar.append(allBtn,noneBtn); det.appendChild(bar);
     const grid=mk('div','xgrid'); const boxes=[];
     items.forEach(([hex,label,tier])=>{
       const num = `<span class="fnum">0x${hex.toString(16).toUpperCase().padStart(2,'0')}</span>`;
       const html = tier===2 ? `${num} ${label}`
-                 : tier===1 ? `${num} ${label} <span class="guess">GUESS</span>`
+                 : tier===1 ? `${num} ${label} <span class="guess">SUPOSICIÓN</span>`
                  : `${num} <span class="undoc">${label}</span>`;
       boxes.push(cb(grid, html, hex));
     });
@@ -520,7 +520,7 @@ function buildExtras(root,card,dv,s){
   const fset=(t,h,p)=>{const f=mk('fieldset',0,`<legend>${t}</legend>`+(h?`<p class="help">${h}</p>`:''));(p||root).appendChild(f);return f;};
   const grid=f=>{const g=mk('div','grid');f.appendChild(g);return g;};
   const chk=(p,label,get,set)=>{const l=mk('label','xchk');const i=mk('input');i.type='checkbox';i.checked=get();i.onchange=()=>set(i.checked);l.append(i,label);p.appendChild(l);return i;};
-  const sel=(p,label,opts,get,set)=>{const d=mk('div');d.appendChild(mk('label',0,label));const e=mk('select');const v=get();const list=opts.slice();if(!list.some(o=>o[0]===v))list.push([v,'Unknown (0x'+v.toString(16).toUpperCase()+')']);list.forEach(([val,nm])=>{const o=mk('option');o.value=val;o.textContent=nm;e.appendChild(o);});e.value=v;e.onchange=()=>set(+e.value);d.appendChild(e);p.appendChild(d);return e;};
+  const sel=(p,label,opts,get,set)=>{const d=mk('div');d.appendChild(mk('label',0,label));const e=mk('select');const v=get();const list=opts.slice();if(!list.some(o=>o[0]===v))list.push([v,'Desconocido (0x'+v.toString(16).toUpperCase()+')']);list.forEach(([val,nm])=>{const o=mk('option');o.value=val;o.textContent=nm;e.appendChild(o);});e.value=v;e.onchange=()=>set(+e.value);d.appendChild(e);p.appendChild(d);return e;};
   const num=(p,label,max,get,set)=>{const d=mk('div');d.appendChild(mk('label',0,label));const e=mk('input');e.type='number';e.min=0;e.max=max;e.value=get();e.oninput=()=>set(Math.max(0,Math.min(max,+e.value||0)));d.appendChild(e);p.appendChild(d);return e;};
   const bit=(o,m)=>[()=>(rd(o)&m)!==0,on=>wr(o,on?rd(o)|m:rd(o)&~m)];
   const q=n=>card.querySelector(`[data-f="${n}"]`);
@@ -528,42 +528,42 @@ function buildExtras(root,card,dv,s){
   storyPanel(root,mk,fset,rd,wr,()=>card._x());
   dungeonPanel(root,card,dv,s,mk,fset,rd,wr,q,()=>card._x());
   // --- Inventory ---
-  let f=fset('Inventory','Every item slot on the pause screen. Ammo counts are just below. Some items need the matching ammo/upgrade to be usable.');
+  let f=fset('Inventario','Todos los espacios de objetos del menú de pausa. Las cantidades de munición aparecen debajo. Algunos objetos necesitan la munición o mejora correspondiente para poder usarse.');
   let g=grid(f);
   const ICON=['🪵','🌰','💣','🏹','🔥','🔴','🎯','🎵','🧨','⚓','❄️','🟢','🪃','👁️','🫘','🔨','✨','🔷','🍾','🍾','🍾','🍾','🥚','📜'];
-  INV_SLOTS.forEach(([nm,ids],i)=>sel(g,(ICON[i]||'')+' '+nm,[[255,'— none —'],...ids.map(id=>[id,ITEM_NAMES[id]])],()=>rd(0x8C+i),v=>wr(0x8C+i,v)));
-  f=fset('More ammo','Deku Sticks, Nuts, Bombs, Arrows and Beans are in the main section above.'); g=grid(f);
-  [['Slingshot seeds',0xAC],['Bombchu',0xAE]].forEach(([nm,o])=>{const e=num(g,nm,99,()=>rd(o),v=>wr(o,v)); e.dataset.mirror=o;});
+  INV_SLOTS.forEach(([nm,ids],i)=>sel(g,(ICON[i]||'')+' '+nm,[[255,'— ninguno —'],...ids.map(id=>[id,ITEM_NAMES[id]])],()=>rd(0x8C+i),v=>wr(0x8C+i,v)));
+  f=fset('Más munición','Los palos y nueces Deku, las bombas, las flechas y las judías aparecen en la sección principal.'); g=grid(f);
+  [['Semillas del tirachinas',0xAC],['Bombchu',0xAE]].forEach(([nm,o])=>{const e=num(g,nm,99,()=>rd(o),v=>wr(o,v)); e.dataset.mirror=o;});
 
   // --- Equipment owned & upgrades ---
-  f=fset('Gear you own','Tick what should be available in the Equipment menu.'); g=mk('div','xgrid');f.appendChild(g);
+  f=fset('Equipamiento que tienes','Marca el equipamiento que debe estar disponible en el menú de equipo.'); g=mk('div','xgrid');f.appendChild(g);
   EQUIP_OWNED.forEach(([o,m,nm])=>chk(g,nm,...bit(o,m)));
-  f=fset('Capacity upgrades',null); g=grid(f);
+  f=fset('Mejoras de capacidad',null); g=grid(f);
   UPGRADES.forEach(([nm,sh,mask,opts])=>sel(g,nm,opts.map((n,i)=>[i,n]),()=>(dv.getUint32(s+0xB8,true)>>>sh)&mask,v=>{let w=dv.getUint32(s+0xB8,true);w=(w&~(mask<<sh))|((v&mask)<<sh);dv.setUint32(s+0xB8,w>>>0,true);}));
 
   // --- Magic & defense ---
-  f=fset('Magic & defense',null); g=mk('div','xgrid');f.appendChild(g);
-  const mg=chk(g,'Magic unlocked',()=>rd(0x4E)!==0,()=>ap());
-  const dm=chk(g,'Double magic',()=>rd(0x50)!==0,()=>ap());
-  const dd=chk(g,'Double defense',()=>rd(0x51)!==0,on=>{wr(0x51,on?1:0);wr(0xE7,on?20:0);});
+  f=fset('Magia y defensa',null); g=mk('div','xgrid');f.appendChild(g);
+  const mg=chk(g,'Magia desbloqueada',()=>rd(0x4E)!==0,()=>ap());
+  const dm=chk(g,'Magia doble',()=>rd(0x50)!==0,()=>ap());
+  const dd=chk(g,'Defensa doble',()=>rd(0x51)!==0,on=>{wr(0x51,on?1:0);wr(0xE7,on?20:0);});
   function ap(){const m=mg.checked,d=m&&dm.checked;wr(0x4E,m?1:0);wr(0x50,d?1:0);wr(0x46,!m?0:d?2:1);wr(0x47,!m?0:d?0x60:0x30);const a=q('magicsize'),b=q('magic');if(a)a.value=rd(0x46);if(b)b.value=rd(0x47);}
 
   // --- Quest ---
-  f=fset('Quest items, songs & stones',null); g=mk('div','xgrid');f.appendChild(g);
+  f=fset('Objetos de aventura, canciones y piedras',null); g=mk('div','xgrid');f.appendChild(g);
   QUEST_ITEMS.forEach(([o,m,nm])=>chk(g,nm,...bit(o,m)));
-  g=grid(f); num(g,'Heart pieces (0-3)',3,()=>rd(0xBF)>>4,v=>wr(0xBF,(rd(0xBF)&0x0F)|(v<<4)));
+  g=grid(f); num(g,'Fragmentos de corazón (0-3)',3,()=>rd(0xBF)>>4,v=>wr(0xBF,(rd(0xBF)&0x0F)|(v<<4)));
 
   // --- Misc ---
-  f=fset('Other progress',null); g=grid(f);
-  sel(g,'Current age',[[0,'Adult'],[1,'Child']],()=>dv.getUint32(s+4,true),v=>dv.setUint32(s+4,v,true));
-  num(g,'Horseback archery score',9999,()=>dv.getUint32(s+0xED0,true),v=>dv.setUint32(s+0xED0,v,true));
-  num(g,'Horse race best (sec)',9999,()=>dv.getUint32(s+0xEDC,true),v=>dv.setUint32(s+0xEDC,v,true));
-  num(g,'Marathon best (sec)',9999,()=>dv.getUint32(s+0xEE0,true),v=>dv.setUint32(s+0xEE0,v,true));
+  f=fset('Otro progreso',null); g=grid(f);
+  sel(g,'Edad actual',[[0,'Adulto'],[1,'Niño']],()=>dv.getUint32(s+4,true),v=>dv.setUint32(s+4,v,true));
+  num(g,'Puntuación de tiro con arco a caballo',9999,()=>dv.getUint32(s+0xED0,true),v=>dv.setUint32(s+0xED0,v,true));
+  num(g,'Mejor tiempo en carrera de caballos (s)',9999,()=>dv.getUint32(s+0xEDC,true),v=>dv.setUint32(s+0xEDC,v,true));
+  num(g,'Mejor tiempo en maratón (s)',9999,()=>dv.getUint32(s+0xEE0,true),v=>dv.setUint32(s+0xEE0,v,true));
 
   // --- Bit-flag blocks ---
   const bitBlock=(parent,title,off,n,rowBits)=>{
-    const box=mk('div','flagblk');const head=mk('div','flaghead');head.appendChild(mk('span',0,title));
-    const all=mk('button','maxbtn','All'),none=mk('button','maxbtn','None');all.type=none.type='button';head.append(all,none);box.appendChild(head);
+    const box=mk('div','flagblk');const head=mk('div','flaghead');head.appendNiño(mk('span',0,title));
+    const all=mk('button','maxbtn','Todo'),none=mk('button','maxbtn','Ninguno');all.type=none.type='button';head.append(all,none);box.appendNiño(head);
     const cells=[];
     for(let r=0;r<n*8;r+=rowBits){const row=mk('div','flagrow');row.appendChild(mk('em',0,String(r/rowBits)));
       for(let b=r;b<r+rowBits&&b<n*8;b++){const l=mk('label','tok bitc');const i=mk('input');i.type='checkbox';const o=off+(b>>3),m=1<<(b&7);i.checked=(rd(o)&m)!==0;l.classList.toggle('on',i.checked);l.title='bit '+b;
@@ -571,28 +571,28 @@ function buildExtras(root,card,dv,s){
       box.appendChild(row);}
     const setAll=v=>cells.forEach(i=>{if(i.checked!==v){i.checked=v;i.onchange();}});
     all.onclick=()=>setAll(true);none.onclick=()=>setAll(false);parent.appendChild(box);};
-  const details=(t,h)=>{const d=mk('details');d.appendChild(mk('summary',0,t));if(h)d.appendChild(mk('p','help',h));root.appendChild(d);return d;};
+  const details=(t,h)=>{const d=mk('details');d.appendNiño(mk('summary',0,t));if(h)d.appendNiño(mk('p','help',h));root.appendNiño(d);return d;};
 
-  let d=details('Story & event flags (advanced)','Raw flag bits the game uses for story progress, NPC conversations and one-time rewards. Bits are numbered, not named — change them only if you know what one does, or copy a pattern from another save.');
-  bitBlock(d,'Event flags (14 words)',0xEEC,28,16);bitBlock(d,'Item-get flags (4 words)',0xF08,8,16);bitBlock(d,'Info table (30 words)',0xF10,60,16);
+  let d=details('Indicadores de historia y eventos (avanzado)','Bits de indicadores que el juego utiliza para el progreso de la historia, las conversaciones con personajes y las recompensas únicas. Los bits están numerados, no tienen nombre. Modifícalos solo si sabes para qué sirven o si vas a copiar un patrón de otra partida.');
+  bitBlock(d,'Indicadores de eventos (14 palabras)',0xEEC,28,16);bitBlock(d,'Indicadores de obtención de objetos (4 palabras)',0xF08,8,16);bitBlock(d,'Tabla de información (30 palabras)',0xF10,60,16);
 
-  d=details('Per-scene flags: chests, switches, collectibles (advanced)','Pick a scene to open all its chests, flip switches, or mark collectibles/heart pieces as taken.');
-  const ss=mk('select');for(let i=0;i<124;i++){const o=mk('option');o.value=i;o.textContent='0x'+i.toString(16).toUpperCase().padStart(2,'0')+' — '+(SCENE_NAMES[i]||'Scene '+i);ss.appendChild(o);}
+  d=details('Indicadores por zona: cofres, interruptores y coleccionables (avanzado)','Elige una zona para abrir todos sus cofres, activar interruptores o marcar coleccionables y fragmentos de corazón como recogidos.');
+  const ss=mk('select');for(let i=0;i<124;i++){const o=mk('option');o.value=i;o.textContent='0x'+i.toString(16).toUpperCase().padStart(2,'0')+' — '+(SCENE_NAMES[i]||'Zona '+i);ss.appendChild(o);}
   d.appendChild(ss);const sc=mk('div');d.appendChild(sc);
-  const drawScene=()=>{sc.innerHTML='';const base=0xEC+(+ss.value)*0x1C;[['Chests',0],['Switches',4],['Room clear',8],['Collectibles',12]].forEach(([t,o])=>bitBlock(sc,t,base+o,4,32));};
+  const drawScene=()=>{sc.innerHTML='';const base=0xEC+(+ss.value)*0x1C;[['Chests',0],['Switches',4],['Sala despejada',8],['Collectibles',12]].forEach(([t,o])=>bitBlock(sc,t,base+o,4,32));};
   ss.onchange=drawScene;ss.value=0x51;drawScene();
 
-  d=details('Hex editor (everything else)','Direct access to every byte of this save slot. Checksum is recalculated for you on download.');
+  d=details('Editor hexadecimal (todo lo demás)','Acceso directo a cada byte de este bloque de guardado. La suma de comprobación se recalcula al descargarlo.');
   const hp=mk('div');d.appendChild(hp);let page=0;
-  const drawHex=()=>{hp.innerHTML='';const nav=mk('div','hexnav');const pv=mk('button','maxbtn','◀ Prev'),nx=mk('button','maxbtn','Next ▶');pv.type=nx.type='button';const lab=mk('span',0,'0x'+(page*256).toString(16).toUpperCase().padStart(4,'0')+' – 0x'+Math.min(page*256+255,0x14DB).toString(16).toUpperCase());nav.append(pv,lab,nx);hp.appendChild(nav);
+  const drawHex=()=>{hp.innerHTML='';const nav=mk('div','hexnav');const pv=mk('button','maxbtn','◀ Anterior'),nx=mk('button','maxbtn','Siguiente ▶');pv.type=nx.type='button';const lab=mk('span',0,'0x'+(page*256).toString(16).toUpperCase().padStart(4,'0')+' – 0x'+Math.min(page*256+255,0x14DB).toString(16).toUpperCase());nav.append(pv,lab,nx);hp.appendChild(nav);
     pv.onclick=()=>{if(page>0){page--;drawHex();}};nx.onclick=()=>{if((page+1)*256<0x14DC){page++;drawHex();}};
-    for(let r=0;r<16;r++){const a=page*256+r*16;if(a>=0x14DC)break;const row=mk('div','hexrow');row.appendChild(mk('em',0,a.toString(16).toUpperCase().padStart(4,'0')));
+    for(let r=0;r<16;r++){const a=page*256+r*16;if(a>=0x14DC)break;const row=mk('div','hexrow');row.appendNiño(mk('em',0,a.toString(16).toUpperCase().padStart(4,'0')));
       for(let c=0;c<16&&a+c<0x14DC;c++){const i=mk('input','hex2');i.maxLength=2;i.value=rd(a+c).toString(16).toUpperCase().padStart(2,'0');const o=a+c;i.oninput=()=>{const v=parseInt(i.value,16);if(!isNaN(v))wr(o,v);};row.appendChild(i);}
       hp.appendChild(row);}};
   drawHex();
 }
 
-// Sets a sensible "everything unlocked" loadout for one slot
+// Sets a sensible "todo desbloqueado" loadout for one slot
 function maxGear(dv,s){
   const w8=(o,v)=>dv.setUint8(s+o,v);
   FULL_INV.forEach((id,i)=>w8(0x8C+i,id));
@@ -611,22 +611,22 @@ function hudHtml(dv,s){
     `<span class="skull">☠ ${dv.getUint16(s+0xE8,true)}/100</span></div>`;
 }
 const DUNS=[
- {n:'Inside the Deku Tree',sc:0,lair:17,c:'#3fae4f',e:'🌳',rl:"Kokiri's Emerald",rb:[0xBE,4],gs:0,it:0,parts:['map','compass']},
- {n:"Dodongo's Cavern",sc:1,lair:18,c:'#d0472b',e:'🪨',rl:"Goron's Ruby",rb:[0xBE,8],gs:1,it:1,parts:['map','compass']},
- {n:"Jabu-Jabu's Belly",sc:2,lair:19,c:'#3b82c4',e:'🐟',rl:"Zora's Sapphire",rb:[0xBE,16],gs:2,it:2,parts:['map','compass']},
- {n:'Forest Temple',sc:3,lair:20,c:'#2f9e4c',e:'🌲',rl:'Forest Medallion',rb:[0xBC,1],gs:3,it:3,parts:['map','compass','bk']},
- {n:'Fire Temple',sc:4,lair:21,c:'#e2552b',e:'🔥',rl:'Fire Medallion',rb:[0xBC,2],gs:4,it:4,parts:['map','compass','bk']},
- {n:'Water Temple',sc:5,lair:22,c:'#2f7fd0',e:'💧',rl:'Water Medallion',rb:[0xBC,4],gs:5,it:5,parts:['map','compass','bk']},
- {n:'Shadow Temple',sc:7,lair:24,c:'#8a4fc4',e:'🌑',rl:'Shadow Medallion',rb:[0xBC,16],gs:7,it:7,parts:['map','compass','bk']},
- {n:'Spirit Temple',sc:6,lair:23,c:'#d9922a',e:'🏜️',rl:'Spirit Medallion',rb:[0xBC,8],gs:6,it:6,parts:['map','compass','bk']},
- {n:'Bottom of the Well',sc:8,c:'#8c7a58',e:'👁️',rl:'Lens of Truth',ri:[13,15],gs:8,it:8,parts:['map','compass']},
- {n:'Ice Cavern',sc:9,c:'#5fc9d6',e:'❄️',rl:'Serenade of Water',rb:[0xBD,1],gs:9,it:9,parts:['map','compass']},
- {n:'Gerudo Training Ground',sc:11,c:'#c08a3e',e:'🏹',rl:'Ice Arrows',ri:[10,12],parts:[]},
- {n:"Ganon's Castle",sc:13,c:'#7a5cc2',e:'🔺',it:10,parts:['bk']}];
+ {n:'Interior del Árbol Deku',sc:0,lair:17,c:'#3fae4f',e:'🌳',rl:"Esmeralda Kokiri",rb:[0xBE,4],gs:0,it:0,parts:['map','compass']},
+ {n:"Dodongo's Cavern",sc:1,lair:18,c:'#d0472b',e:'🪨',rl:"Rubí Goron",rb:[0xBE,8],gs:1,it:1,parts:['map','compass']},
+ {n:"Panza de Jabu-Jabu",sc:2,lair:19,c:'#3b82c4',e:'🐟',rl:"Zafiro Zora",rb:[0xBE,16],gs:2,it:2,parts:['map','compass']},
+ {n:'Templo del Bosque',sc:3,lair:20,c:'#2f9e4c',e:'🌲',rl:'Medallón del Bosque',rb:[0xBC,1],gs:3,it:3,parts:['map','compass','bk']},
+ {n:'Templo del Fuego',sc:4,lair:21,c:'#e2552b',e:'🔥',rl:'Medallón del Fuego',rb:[0xBC,2],gs:4,it:4,parts:['map','compass','bk']},
+ {n:'Templo del Agua',sc:5,lair:22,c:'#2f7fd0',e:'💧',rl:'Medallón del Agua',rb:[0xBC,4],gs:5,it:5,parts:['map','compass','bk']},
+ {n:'Templo de las Sombras',sc:7,lair:24,c:'#8a4fc4',e:'🌑',rl:'Medallón de las Sombras',rb:[0xBC,16],gs:7,it:7,parts:['map','compass','bk']},
+ {n:'Templo del Espíritu',sc:6,lair:23,c:'#d9922a',e:'🏜️',rl:'Medallón del Espíritu',rb:[0xBC,8],gs:6,it:6,parts:['map','compass','bk']},
+ {n:'Fondo del Pozo',sc:8,c:'#8c7a58',e:'👁️',rl:'Lupa de la Verdad',ri:[13,15],gs:8,it:8,parts:['map','compass']},
+ {n:'Caverna de Hielo',sc:9,c:'#5fc9d6',e:'❄️',rl:'Serenata del Agua',rb:[0xBD,1],gs:9,it:9,parts:['map','compass']},
+ {n:'Campo de entrenamiento Gerudo',sc:11,c:'#c08a3e',e:'🏹',rl:'Flechas de hielo',ri:[10,12],parts:[]},
+ {n:"Castillo de Ganon",sc:13,c:'#7a5cc2',e:'🔺',it:10,parts:['bk']}];
 const popc=v=>{let c=0;v>>>=0;while(v){c+=v&1;v>>>=1;}return c;};
 function dungeonPanel(root,card,dv,s,mk,fset,rd,wr,q,redraw){
-  const f=fset('Dungeon Completion','Every dungeon at a glance. Tap a badge to toggle it, or press Complete to finish the whole dungeon: reward, map, compass, boss key, every Gold Skulltula, all chests, and the boss arena. Reset undoes it.');
-  const lab=mk('label','xchk');const inc=mk('input');inc.type='checkbox';inc.checked=true;lab.append(inc,'Also mark the boss arena cleared and its Heart Container as taken (experimental)');f.appendChild(lab);
+  const f=fset('Completar mazmorras','Consulta el estado de cada mazmorra. Toca una insignia para activarla o pulsa «Completar» para terminar toda la mazmorra: recompensa, mapa, brújula, llave del jefe, todas las Skulltulas doradas, cofres y arena del jefe. «Restablecer» deshace los cambios.');
+  const lab=mk('label','xchk');const inc=mk('input');inc.type='checkbox';inc.checked=true;lab.append(inc,'Marcar también la arena del jefe como completada y el contenedor de corazón como recogido (experimental)');f.appendChild(lab);
   const wrap=mk('div','dungrid');f.appendChild(wrap);
   const u32=o=>dv.getUint32(s+o,true),su32=(o,v)=>dv.setUint32(s+o,v>>>0,true),sc=(n,o)=>0xEC+n*0x1C+o;
   const gsMask=r=>(1<<r.max)-1;
@@ -638,18 +638,18 @@ function dungeonPanel(root,card,dv,s,mk,fset,rd,wr,q,redraw){
     const comps=[];
     if(d.rb)comps.push([d.rl,()=>(rd(d.rb[0])&d.rb[1])!==0,on=>wr(d.rb[0],on?rd(d.rb[0])|d.rb[1]:rd(d.rb[0])&~d.rb[1])]);
     if(d.ri)comps.push([d.rl,()=>rd(0x8C+d.ri[0])===d.ri[1],on=>wr(0x8C+d.ri[0],on?d.ri[1]:255)]);
-    if(d.gs!=null){const r=SKULL_REGIONS[d.gs];comps.push(['Skulltulas '+popc(rd(r.off)&gsMask(r))+'/'+r.max,()=>popc(rd(r.off)&gsMask(r))===r.max,on=>{wr(r.off,on?gsMask(r):0);syncGs(d.gs);}]);}
-    const bits={map:['Map',4],compass:['Compass',2],bk:['Boss Key',1]};
+    if(d.gs!=null){const r=SKULL_REGIONS[d.gs];comps.push(['Skulltulas doradas '+popc(rd(r.off)&gsMask(r))+'/'+r.max,()=>popc(rd(r.off)&gsMask(r))===r.max,on=>{wr(r.off,on?gsMask(r):0);syncGs(d.gs);}]);}
+    const bits={map:['Mapa',4],compass:['Brújula',2],bk:['Llave del jefe',1]};
     d.parts.forEach(k=>{const [l,m]=bits[k],o=0xC0+d.it;comps.push([l,()=>(rd(o)&m)!==0,on=>wr(o,on?rd(o)|m:rd(o)&~m)]);});
     const got=comps.filter(c=>c[1]()).length,pct=comps.length?Math.round(got/comps.length*100):0;
     const box=mk('div','dun'+(pct===100?' done':''));box.style.setProperty('--dc',d.c);
-    box.innerHTML=`<div class="dhead"><span class="emb">${d.e}</span><div class="dname"><b>${d.n}</b><small>${d.rl||'No reward'}</small></div><div class="ring" style="--p:${pct}"><span>${pct}%</span></div></div>`;
+    box.innerHTML=`<div class="dhead"><span class="emb">${d.e}</span><div class="dname"><b>${d.n}</b><small>${d.rl||'Sin recompensa'}</small></div><div class="ring" style="--p:${pct}"><span>${pct}%</span></div></div>`;
     const chips=mk('div','chips');comps.forEach(c=>{const b=mk('button','pill'+(c[1]()?' on':''),c[0]);b.type='button';b.onclick=()=>{c[2](!c[1]());redraw();};chips.appendChild(b);});
     box.appendChild(chips);
-    const btns=mk('div','dbtns');const go=mk('button','qbtn','Complete'),rs=mk('button','maxbtn','Reset');go.type=rs.type='button';
+    const btns=mk('div','dbtns');const go=mk('button','qbtn','Completar'),rs=mk('button','maxbtn','Restablecer');go.type=rs.type='button';
     const apply=on=>{comps.forEach(c=>c[2](on));const v=on?0xFFFFFFFF:0;su32(sc(d.sc,0),v);su32(sc(d.sc,12),v);
       if(d.lair!=null&&inc.checked){su32(sc(d.lair,8),v);su32(sc(d.lair,12),on?(u32(sc(d.lair,12))|0x80000000):(u32(sc(d.lair,12))&0x7FFFFFFF));}redraw();};
-    go.onclick=()=>apply(true);rs.onclick=()=>apply(false);btns.append(go,rs,mk('small',0,popc(u32(sc(d.sc,0)))+' chest flags'));box.appendChild(btns);wrap.appendChild(box);});
+    go.onclick=()=>apply(true);rs.onclick=()=>apply(false);btns.append(go,rs,mk('small',0,popc(u32(sc(d.sc,0)))+' indicadores de cofres'));box.appendChild(btns);wrap.appendChild(box);});
 }
 
 function render(){
@@ -668,64 +668,64 @@ function render(){
     card.className = "card";
 
     const crcNote = slot.crc
-      ? `<span class="crcline ok">Checksum: ${slot.crc.name} — your file\'s checksum verified. It will be recalculated automatically when you download.</span>`
-      : `<span class="crcline warn">Checksum did not verify on load (the file may already be damaged). It will still be recalculated correctly when you download.</span>`;
+      ? `<span class="crcline ok">Suma de comprobación: ${slot.crc.name} — your file\'s checksum verified. It will be recalculated automatically when you download.</span>`
+      : `<span class="crcline warn">La suma de comprobación no coincide. Es posible que el archivo ya esté dañado. De todos modos, se volverá a calcular al guardar.</span>`;
 
     card.innerHTML = `
-      <h2>Save File ${idx+1} <span class="off">offset 0x${start.toString(16).toUpperCase()}</span></h2>
+      <h2>Archivo de guardado ${idx+1} <span class="off">desplazamiento 0x${start.toString(16).toUpperCase()}</span></h2>
       <div class="crcline">${crcNote}</div>
       <div class="hud" data-hud></div>
 
       <div class="quickrow">
-        <button type="button" class="qbtn" data-q="maxrupees">Max rupees (999)</button>
-        <button type="button" class="qbtn" data-q="fullheal">Full health &amp; magic</button>
-        <button type="button" class="qbtn" data-q="allskulls">Collect all 100 skulltulas</button>
-        <button type="button" class="qbtn" data-q="allkeys">Set all small keys to 9</button>
-        <button type="button" class="qbtn" data-q="allquest">Unlock all quest items &amp; songs</button>
-        <button type="button" class="qbtn" data-q="maxgear">Max out all gear &amp; items</button>
+        <button type="button" class="qbtn" data-q="maxrupees">Máximo de rupias (999)</button>
+        <button type="button" class="qbtn" data-q="fullheal">Salud y magia al máximo</button>
+        <button type="button" class="qbtn" data-q="allskulls">Recoger las 100 Skulltulas doradas doradas</button>
+        <button type="button" class="qbtn" data-q="allkeys">Establecer todas las llaves pequeñas en 9</button>
+        <button type="button" class="qbtn" data-q="allquest">Desbloquear todos los objetos de aventura y canciones</button>
+        <button type="button" class="qbtn" data-q="maxgear">Maximizar todo el equipamiento y los objetos</button>
       </div>
 
       <div class="grid">
-        <div><label>File name</label><input type="text" maxlength="8" data-f="name"></div>
-        <div><label>Rupees</label><input type="number" min="0" max="999" data-f="rupees"></div>
-        <div><label>Heart containers</label><input type="number" min="1" max="20" data-f="maxhearts"></div>
-        <div><label>Current health (hearts)</label><input type="number" min="0" max="20" step="0.25" data-f="curhealth"></div>
-        <div><label>Magic meter</label>
-          <select data-f="magicsize"><option value="0">None</option><option value="1">Single</option><option value="2">Double</option></select>
+        <div><label>Nombre de la partida</label><input type="text" maxlength="8" data-f="name"></div>
+        <div><label>Rupias</label><input type="number" min="0" max="999" data-f="rupees"></div>
+        <div><label>Contenedores de corazón</label><input type="number" min="1" max="20" data-f="maxhearts"></div>
+        <div><label>Salud actual (corazones)</label><input type="number" min="0" max="20" step="0.25" data-f="curhealth"></div>
+        <div><label>Medidor de magia</label>
+          <select data-f="magicsize"><option value="0">Ninguno</option><option value="1">Simple</option><option value="2">Doble</option></select>
         </div>
-        <div><label>Magic (current)</label><input type="number" min="0" max="96" data-f="magic"></div>
-        <div><label>Deku Sticks</label><input type="number" min="0" max="99" data-f="sticks"></div>
-        <div><label>Deku Nuts</label><input type="number" min="0" max="99" data-f="nuts"></div>
-        <div><label>Bombs</label><input type="number" min="0" max="99" data-f="bombs"></div>
-        <div><label>Arrows</label><input type="number" min="0" max="99" data-f="arrows"></div>
-        <div><label>Magic Beans (held)</label><input type="number" min="0" max="99" data-f="beans"></div>
-        <div><label>Gold Skulltula Tokens (total)</label><input type="number" min="0" max="100" data-f="tokens"></div>
+        <div><label>Magia actual</label><input type="number" min="0" max="96" data-f="magic"></div>
+        <div><label>Palos Deku</label><input type="number" min="0" max="99" data-f="sticks"></div>
+        <div><label>Nueces Deku</label><input type="number" min="0" max="99" data-f="nuts"></div>
+        <div><label>Bombaas</label><input type="number" min="0" max="99" data-f="bombs"></div>
+        <div><label>Flechas</label><input type="number" min="0" max="99" data-f="arrows"></div>
+        <div><label>Judías mágicas (en posesión)</label><input type="number" min="0" max="99" data-f="beans"></div>
+        <div><label>Fichas de Skulltula dorada (total)</label><input type="number" min="0" max="100" data-f="tokens"></div>
       </div>
 
       <fieldset>
-        <legend>Equipment</legend>
-        <p class="help">Best-effort mapping of the standard OoT equipment numbering — reopen this tool and switch it back if something looks wrong in-game.</p>
+        <legend>Equipamiento</legend>
+        <p class="help">Asignación aproximada de la numeración estándar del equipamiento de OoT. Si algo aparece incorrectamente en el juego, vuelve a abrir esta herramienta y cámbialo.</p>
         <div class="grid">
-          <div><label>Sword</label><select data-eq="sword">${SWORDS.map((n,i)=>`<option value="${i}">${n}</option>`).join("")}</select></div>
-          <div><label>Shield</label><select data-eq="shield">${SHIELDS.map((n,i)=>`<option value="${i}">${n}</option>`).join("")}</select></div>
-          <div><label>Tunic</label><select data-eq="tunic">${TUNICS.map((n,i)=>`<option value="${i}">${n}</option>`).join("")}</select></div>
-          <div><label>Boots</label><select data-eq="boots">${BOOTS.map((n,i)=>`<option value="${i}">${n}</option>`).join("")}</select></div>
+          <div><label>Espada</label><select data-eq="sword">${SWORDS.map((n,i)=>`<option value="${i}">${n}</option>`).join("")}</select></div>
+          <div><label>Escudo</label><select data-eq="shield">${SHIELDS.map((n,i)=>`<option value="${i}">${n}</option>`).join("")}</select></div>
+          <div><label>Túnica</label><select data-eq="tunic">${TUNICS.map((n,i)=>`<option value="${i}">${n}</option>`).join("")}</select></div>
+          <div><label>Botas</label><select data-eq="boots">${BOOTS.map((n,i)=>`<option value="${i}">${n}</option>`).join("")}</select></div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>Small keys</legend>
-        <p class="help">The number of keys you're currently holding for each dungeon.</p>
+        <legend>Llaves pequeñas</legend>
+        <p class="help">Cantidad de llaves que llevas actualmente para cada mazmorra.</p>
         ${DUNGEONS.map((d,i)=>`<div class="keyrow"><span>${d}</span><input type="number" min="0" max="99" data-key="${i}"></div>`).join("")}
       </fieldset>
 
       <fieldset>
-        <legend>Gold Skulltulas by region</legend>
-        <p class="help">Click a circle to toggle that token as collected. Filled = collected. See the note above the download button about how bits map to specific spiders.</p>
+        <legend>Skulltulas doradas doradas por región</legend>
+        <p class="help">Toca un círculo para marcar o desmarcar una ficha. Círculo relleno = recogida. Consulta la nota sobre cómo se relacionan los bits con cada araña.</p>
         ${SKULL_REGIONS.map((r,ri)=>`
           <div class="region">
             <div class="rhead"><span>${r.label}</span>
-              <div class="rbtns"><small data-rcount="${ri}"></small> <button type="button" class="maxbtn" data-rall="${ri}">All</button> <button type="button" class="maxbtn" data-rnone="${ri}">None</button></div>
+              <div class="rbtns"><small data-rcount="${ri}"></small> <button type="button" class="maxbtn" data-rall="${ri}">Todo</button> <button type="button" class="maxbtn" data-rnone="${ri}">Ninguno</button></div>
             </div>
             <div class="tokgrid">${Array.from({length:r.max}).map((_,bi)=>`<label class="tok" data-tokwrap="${ri}-${bi}"><input type="checkbox" data-tok="${ri}-${bi}">${bi+1}</label>`).join("")}</div>
           </div>`).join("")}
@@ -907,10 +907,10 @@ function loadFile(file){
     msg.classList.remove("hidden");
     if(slots.length===0){
       msg.className = "note warn";
-      msg.textContent = "No save slots found — this file doesn't contain the \"ZELDAZ\" signature the game uses to mark a valid slot. Make sure you exported the decrypted save content, not an encrypted container or an unrelated file.";
+      msg.textContent = "No se encontraron bloques de guardado: este archivo no contiene la firma «ZELDAZ» que el juego utiliza para identificar una partida válida. Asegúrate de haber exportado los datos descifrados de la partida, no un contenedor cifrado ni un archivo que no corresponda.";
     } else {
       msg.className = "note ok";
-      msg.textContent = `Found ${slots.length} save slot${slots.length>1?"s":""}. Everything else in the file is left untouched.`;
+      msg.textContent = `Se encontraron ${slots.length} bloque${slots.length>1?"s de guardado":" de guardado"}. El resto del archivo permanece intacto.`;
     }
     document.getElementById("fname").textContent = file.name + "  (" + fileBytes.length.toLocaleString() + " bytes)";
     render();
@@ -931,9 +931,9 @@ document.getElementById("download").addEventListener("click",()=>{
   const a = document.createElement("a");
   const orig = document.getElementById("fname").textContent.split("  (")[0] || "save.sav";
   a.href = url; a.download = orig.replace(/(\.[a-zA-Z0-9]+)?$/, "-edited$1") || "save-edited.sav";
-  document.body.appendChild(a); a.click(); a.remove();
+  document.body.appendNiño(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
-  document.getElementById("status").textContent = "Checksum recalculated and file downloaded — copy it over the original in your save folder (with Azahar closed).";
+  document.getElementById("status").textContent = "Suma de comprobación recalculada y archivo descargado. Con Azahar cerrado, copia el archivo nuevo en tu carpeta de guardado y reemplaza el original.";
 });
 </script>
 </body>
