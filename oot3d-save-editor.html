@@ -154,7 +154,7 @@ summary{cursor:pointer;font-family:var(--disp);font-size:.85rem;letter-spacing:.
   <div class="actions hidden" id="actions">
     <label class="confirmbox">
       <input type="checkbox" id="confirmBackup">
-      <span>I've kept a spare, unedited copy of my save file. I understand this button makes a brand-new file — my original stays exactly as it was, and I can go back to it anytime.</span>
+      <span>He guardado una copia de respaldo sin editar de mi partida. Entiendo que este botón crea un archivo nuevo; el original permanecerá intacto y podré recuperarlo cuando quiera.</span>
     </label>
     <button class="primary" id="download" disabled>Guardar cambios y descargar</button>
     <span class="status" id="status"></span>
@@ -215,7 +215,7 @@ const TUNICS = ["—","Túnica Kokiri","Túnica Goron","Túnica Zora"];
 const BOOTS = ["—","Botas Kokiri","Botas de hierro","Botas flotantes"];
 const QUEST_BYTES = [
   {off:0xBC,label:"Medallones, Minueto y Bolero"},
-  {off:0xBD,label:"Songs"},
+  {off:0xBD,label:"Canciones"},
   {off:0xBE,label:"Canción del Tiempo y de las Tormentas, piedras espirituales y objetos de intercambio"},
   {off:0xBF,label:"Fragmentos de corazón"}
 ];
@@ -352,10 +352,10 @@ const STORY_FLAGS = [
     [0x22,'Progreso del Campo de Hyrule y del río Zora',1],
     [0x23,'Abrió con bombas la entrada de la Caverna Dodongo',1],
     [0x25,'Usó el portal azul de la Caverna Dodongo (recompensa obtenida)',1],
-    [0x2A,'Dodongo\'s Cavern / Death Mountain progress',1],
-    [0x2B,'Dodongo\'s Cavern / Death Mountain progress',1],
-    [0x2C,'Dodongo\'s Cavern / Death Mountain progress',1],
-    [0x2D,'Dodongo\'s Cavern / Death Mountain progress',1],
+    [0x2A,'Progreso de la Caverna Dodongo y la Montaña de la Muerte',1],
+    [0x2B,'Progreso de la Caverna Dodongo y la Montaña de la Muerte',1],
+    [0x2C,'Progreso de la Caverna Dodongo y la Montaña de la Muerte',1],
+    [0x2D,'Progreso de la Caverna Dodongo y la Montaña de la Muerte',1],
     [0x2F,'Roca del sendero de la Montaña de la Muerte despejada',1],
     [0x30,'Habló con un guardia Zora',1],
     [0x31,'Obtuvo la carta de Ruto',1],
@@ -489,7 +489,7 @@ function storyPanel(root,mk,fset,rd,wr,redraw){
   const cb=(p,label,hex)=>{const {o,m}=evFlag(hex);const l=mk('label','xchk');const i=mk('input');i.type='checkbox';i.checked=(rd(o)&m)!==0;
     i.onchange=()=>{wr(o, i.checked ? (rd(o)|m) : (rd(o)&~m));};const t=mk('span');t.innerHTML=label;l.append(i,t);p.appendChild(l);return i;};
   const hero=mk('div','herofix');
-  hero.innerHTML='<b>Corrección: la puerta de la Espada Maestra vuelve a reproducir la cinemática de Sheik’s cutscene</b><p class="help" style="margin:.3em 0 .6em">Sets flag <code>0x4F</code> plus the Templo del Tiempo entrance-cutscene flag <code>0xA7</code> — both confirmed by name in the game’s own decompiled source.</p>';
+  hero.innerHTML='<b>Corrección: la puerta de la Espada Maestra vuelve a reproducir la cinemática de Sheik</b><p class="help" style="margin:.3em 0 .6em">Activa el indicador <code>0x4F</code> y el indicador de la cinemática de entrada al Templo del Tiempo <code>0xA7</code>. Ambos están confirmados por nombre en el código fuente descompilado del juego.</p>';
   const btn=mk('button','qbtn','Marcar la secuencia de la Espada Maestra como vista');btn.type='button';
   btn.onclick=()=>{[0x4F,0xA7].forEach(h=>{const{o,m}=evFlag(h);wr(o,rd(o)|m);});redraw();};
   hero.appendChild(btn);f.appendChild(hero);
@@ -677,8 +677,8 @@ function render(){
       <div class="hud" data-hud></div>
 
       <div class="quickrow">
-        <button type="button" class="qbtn" data-q="maxrupees">Max rupees (999)</button>
-        <button type="button" class="qbtn" data-q="fullheal">Full health &amp; magic</button>
+        <button type="button" class="qbtn" data-q="maxrupees">Máximo de rupias (999)</button>
+        <button type="button" class="qbtn" data-q="fullheal">Salud y magia al máximo</button>
         <button type="button" class="qbtn" data-q="allskulls">Recoger las 100 Skulltulas doradas</button>
         <button type="button" class="qbtn" data-q="allkeys">Establecer todas las llaves pequeñas en 9</button>
         <button type="button" class="qbtn" data-q="allquest">Unlock all quest items &amp; songs</button>
@@ -721,7 +721,7 @@ function render(){
 
       <fieldset>
         <legend>Skulltulas doradas por región</legend>
-        <p class="help">Click a circle to toggle that token as collected. Filled = collected. See the note above the download button about how bits map to specific spiders.</p>
+        <p class="help">Toca un círculo para marcar o desmarcar una ficha. Círculo relleno = recogida. Consulta la nota sobre cómo se relacionan los bits con cada araña.</p>
         ${SKULL_REGIONS.map((r,ri)=>`
           <div class="region">
             <div class="rhead"><span>${r.label}</span>
