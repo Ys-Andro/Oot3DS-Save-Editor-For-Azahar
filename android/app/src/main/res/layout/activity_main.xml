@@ -20,7 +20,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="No file open yet"
+            android:text="No hay ningún archivo abierto"
             android:textColor="#A7B2CF"
             android:textSize="13sp"
             android:singleLine="true"
@@ -30,7 +30,7 @@
             android:id="@+id/openButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Open Save File"
+            android:text="Abrir archivo de guardado"
             android:textAllCaps="false"
             android:textColor="#1E1404"
             android:backgroundTint="#D6B25C" />
