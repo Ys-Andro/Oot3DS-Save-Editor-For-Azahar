@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OoT3D Editor de partidas</title>
+<title>Editor de partidas de OoT3D</title>
 <style>
 :root{
   --bg:#0a1122; --bg2:#0f1a33; --panel:#131f3b; --panel2:#182648; --line:#3a4a72; --frame:rgba(214,178,92,.5);
@@ -64,7 +64,7 @@ h2 .off{font-family:var(--mono);font-size:.7rem;color:var(--ink-dim);letter-spac
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem 1.1rem;margin-bottom:.3rem;}
 label{display:block;font-family:var(--disp);font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-dim);margin-bottom:.32em;}
 input[type=text],input[type=number],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:3px;color:var(--ink);padding:.5em .6em;font-family:var(--mono);font-size:.9rem;box-shadow:inset 0 2px 5px rgba(0,0,0,.35);}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold-bright);outline-desplazamiento:1px;}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:1px;}
 fieldset{border:1px solid var(--frame);border-radius:5px;padding:1rem 1.1rem 1.15rem;margin:1.5rem 0 0;background:rgba(0,0,0,.10);}
 legend{font-family:var(--disp);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-bright);padding:.15rem .9rem;border:1px solid var(--gold);border-radius:999px;background:var(--panel);}
 legend::before{content:"✦ ";} legend::after{content:" ✦";}
@@ -131,15 +131,15 @@ summary{cursor:pointer;font-family:var(--disp);font-size:.85rem;letter-spacing:.
   <p class="sub">Edita una partida de OoT3D directamente desde el navegador: rupias, corazones, llaves e incluso cada Skulltula dorada que hayas recogido. Los archivos que cargues nunca salen de tu dispositivo.</p>
 
   <ol class="steps">
-    <li><strong>Tap "Abrir archivo de guardado"</strong> en la parte superior de la pantalla. Busca tu partida de OoT3D, dondequiera que Azahar la guarde, y selecciónala.</li>
-    <li><strong>Primero crea una copia de respaldo</strong> si todavía no lo has hecho. Usa el administrador de archivos para duplicarla antes de editarla y conservar una forma de recuperarla.</li>
+    <li><strong>Pulsa «Abrir archivo de guardado».</strong> Busca tu partida de OoT3D, dondequiera que Azahar la guarde, y selecciónala.</li>
+    <li><strong>Crea primero una copia de respaldo.</strong> Si aún no lo has hecho, usa un administrador de archivos para duplicar la partida antes de editarla. Así siempre tendrás una copia a la que volver.</li>
     <li><strong>Edita lo que necesites a continuación.</strong> Cada campo se actualiza al instante. Los cambios no se escriben en el archivo hasta que pulses «Guardar cambios».</li>
-    <li><strong>Tap "Guardar cambios"</strong> ; los cambios se guardarán directamente en el mismo archivo que abriste. No hace falta renombrar ni copiar archivos.</li>
+    <li><strong>Pulsa «Guardar cambios».</strong> Los cambios se guardan directamente en el mismo archivo que abriste. No hace falta renombrar ni copiar archivos.</li>
   </ol>
-  <p class="note">The app remembers the last file you opened, so next time you won't need to browse for it again unless you tap "Abrir archivo de guardado" to pick a different one.</p>
+  <p class="note">La aplicación recuerda el último archivo que abriste. La próxima vez no tendrás que buscarlo; solo pulsa «Abrir archivo de guardado» si deseas elegir otro.</p>
 
   <div class="card" id="statusCard">
-    <p class="note" id="scanmsg">Use the "Abrir archivo de guardado" button above to load a save.</p>
+    <p class="note" id="scanmsg">Usa el botón «Abrir archivo de guardado» de arriba para cargar una partida.</p>
     <div class="filename" id="fname"></div>
   </div></div>
 
@@ -148,9 +148,9 @@ summary{cursor:pointer;font-family:var(--disp);font-size:.85rem;letter-spacing:.
   <div class="actions hidden" id="actions">
     <label class="confirmbox">
       <input type="checkbox" id="confirmBackup">
-      <span>He guardado una copia de respaldo sin editar en otro lugar. Entiendo que este botón sobrescribirá directamente el archivo que abrí.</span>
+      <span>I've kept a spare, unedited copy of my save file somewhere else. I understand this button overwrites the file I opened, in place.</span>
     </label>
-    <button class="primary" id="download" disabled>Guardar cambios</button>
+    <button class="primary" id="download" disabled>Write Changes</button>
     <span class="status" id="status"></span>
   </div>
 </div>
@@ -168,7 +168,7 @@ const CHK_OFF  = 0x14D8;      // 2-byte checksum, stored reversed (byte-swapped)
 const DUNGEONS = ["Templo del Bosque","Templo del Fuego","Templo del Agua","Templo del Espíritu","Templo de las Sombras","Fondo del Pozo","Campo de entrenamiento Gerudo","Fortaleza Gerudo","Castillo de Ganon"];
 const DUNGEON_KEY_OFF = [0xD7,0xD8,0xD9,0xDA,0xDB,0xDC,0xDF,0xE0,0xE1];
 const DUNGEON_ITEM_OFF = [0xC0,0xC1,0xC2,0xC3,0xC4,0xC5,0xC6,0xC7,0xC8,0xC9,0xCA];
-const DUNGEON_ITEM_NAMES = ["Árbol Deku","Dodongo's Cavern","Panza de Jabu-Jabu","Templo del Bosque","Templo del Fuego","Templo del Agua","Templo del Espíritu","Templo de las Sombras","Fondo del Pozo","Caverna de Hielo","Castillo de Ganon"];
+const DUNGEON_ITEM_NAMES = ["Árbol Deku","Caverna Dodongo","Panza de Jabu-Jabu","Templo del Bosque","Templo del Fuego","Templo del Agua","Templo del Espíritu","Templo de las Sombras","Fondo del Pozo","Caverna de Hielo","Castillo de Ganon"];
 // Each byte at 0xEB4-0xEC9 is a bitfield of collected Gold Skulltula tokens for one region.
 // Per-region totals below are sourced from published token-count guides and sum to the
 // documented 100 (44 dungeon + 56 overworld); some save bytes bundle a couple of small
@@ -178,7 +178,7 @@ const DUNGEON_ITEM_NAMES = ["Árbol Deku","Dodongo's Cavern","Panza de Jabu-Jabu
 // but the total collected count per region, and overall, will be exactly right.
 const SKULL_REGIONS = [
   {off:0xEB4, label:"Interior del Árbol Deku", max:4},
-  {off:0xEB5, label:"Dodongo's Cavern", max:5},
+  {off:0xEB5, label:"Caverna Dodongo", max:5},
   {off:0xEB6, label:"Interior de la Panza de Jabu-Jabu", max:4},
   {off:0xEB7, label:"Templo del Bosque", max:5},
   {off:0xEB8, label:"Templo del Fuego", max:5},
@@ -294,15 +294,15 @@ function su16(dv,o,v){dv.setUint16(o, Math.max(0,Math.min(65535,v|0)), LE);}
 
 
 // ================= Extended editors (inventory, gear, quest, flags, scenes, hex) =================
-const ITEM_NAMES={0:'Palo Deku',1:'Nuez Deku',2:'Bomba',3:'Arco de las Hadas',4:'Flecha de fuego',5:"Fuego de Din",6:'Tirachinas de las Hadas',7:'Ocarina de las Hadas',8:'Ocarina del Tiempo',9:'Bombchu',10:'Gancho',11:'Gancho largo',12:'Flecha de hielo',13:"Viento de Farore",14:'Bumerán',15:'Lupa de la Verdad',16:'Judías mágicas',17:'Martillo Megatón',18:'Flecha de luz',19:"Amor de Nayru",20:'Botella vacía',21:'Poción roja',22:'Poción verde',23:'Poción azul',24:'Hada',25:'Pez',26:'Leche Lon Lon',27:"Carta de Ruto",28:'Fuego azul',29:'Insecto',30:'Poe grande',31:'Milk (half)',32:'Poe',33:'Huevo extraño',34:'Gallina',35:"Carta de Zelda",36:'Máscara Keaton',37:'Máscara de calavera',38:'Máscara tenebrosa',39:'Máscara de conejo',40:'Máscara Goron',41:'Máscara Zora',42:'Máscara Gerudo',43:'Máscara de la Verdad',44:'AGOTADO',45:'Huevo de bolsillo',46:'Cuco de bolsillo',47:'Cojiro',48:'Hongo extraño',49:'Poción extraña',50:"Sierra del furtivo",51:"Espada Goron (rota)",52:'Receta',53:'Rana de ojos saltones',54:'Gotas para los ojos',55:'Vale de reclamación'};
+const ITEM_NAMES={0:'Palo Deku',1:'Nuez Deku',2:'Bomba',3:'Arco de las Hadas',4:'Flecha de fuego',5:"Fuego de Din",6:'Tirachinas de las Hadas',7:'Ocarina de las Hadas',8:'Ocarina del Tiempo',9:'Bombchu',10:'Gancho',11:'Gancho largo',12:'Flecha de hielo',13:"Viento de Farore",14:'Bumerán',15:'Lupa de la Verdad',16:'Judías mágicas',17:'Martillo Megatón',18:'Flecha de luz',19:"Amor de Nayru",20:'Botella vacía',21:'Poción roja',22:'Poción verde',23:'Poción azul',24:'Hada',25:'Pez',26:'Leche Lon Lon',27:"Carta de Ruto",28:'Fuego azul',29:'Insecto',30:'Poe grande',31:'Leche (media botella)',32:'Poe',33:'Huevo extraño',34:'Gallina',35:"Carta de Zelda",36:'Máscara Keaton',37:'Máscara de calavera',38:'Máscara tenebrosa',39:'Máscara de conejo',40:'Máscara Goron',41:'Máscara Zora',42:'Máscara Gerudo',43:'Máscara de la Verdad',44:'AGOTADO',45:'Huevo de bolsillo',46:'Cuco de bolsillo',47:'Cojiro',48:'Hongo extraño',49:'Poción extraña',50:"Sierra del furtivo",51:"Espada Goron (rota)",52:'Receta',53:'Rana de ojos saltones',54:'Gotas para los ojos',55:'Vale de reclamación'};
 const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const INV_SLOTS=[['Palo Deku',[0]],['Nuez Deku',[1]],['Bomba',[2]],['Arco',[3]],['Flecha de fuego',[4]],["Fuego de Din",[5]],['Tirachinas',[6]],['Ocarina',[7,8]],['Bombchu',[9]],['Gancho',[10,11]],['Flecha de hielo',[12]],["Viento de Farore",[13]],['Bumerán',[14]],['Lupa de la Verdad',[15]],['Judías mágicas',[16]],['Martillo Megatón',[17]],['Flecha de luz',[18]],["Amor de Nayru",[19]],['Botella 1',rng(20,32)],['Botella 2',rng(20,32)],['Botella 3',rng(20,32)],['Botella 4',rng(20,32)],['Objeto de intercambio de adulto',rng(45,55)],['Objeto de intercambio de niño',rng(33,44)]];
 const FULL_INV=[0,1,2,3,4,5,6,8,9,11,12,13,14,15,16,17,18,19,21,22,23,26,55,44];
 const QUEST_ITEMS=[[0xBC,1,'Medallón del Bosque'],[0xBC,2,'Medallón del Fuego'],[0xBC,4,'Medallón del Agua'],[0xBC,8,'Medallón del Espíritu'],[0xBC,16,'Medallón de las Sombras'],[0xBC,32,'Medallón de la Luz'],[0xBC,64,'Minueto del Bosque'],[0xBC,128,'Bolero del Fuego'],[0xBD,1,'Serenata del Agua'],[0xBD,2,'Réquiem del Espíritu'],[0xBD,4,'Nocturno de las Sombras'],[0xBD,8,'Preludio de la Luz'],[0xBD,16,"Nana de Zelda"],[0xBD,32,"Canción de Epona"],[0xBD,64,"Canción de Saria"],[0xBD,128,"Canción del Sol"],[0xBE,1,'Canción del Tiempo'],[0xBE,2,'Canción de las Tormentas'],[0xBE,4,'Esmeralda Kokiri'],[0xBE,8,"Rubí Goron"],[0xBE,16,"Zafiro Zora"],[0xBE,32,'Piedra de la Agonía'],[0xBE,64,"Credencial Gerudo"],[0xBE,128,'Icono de Skulltula dorada']];
 const EQUIP_OWNED=[[0xB6,1,'Espada Kokiri'],[0xB6,2,'Espada Maestra'],[0xB6,4,"Espada de Biggoron"],[0xB6,16,'Escudo Deku'],[0xB6,32,'Escudo hyliano'],[0xB6,64,'Escudo espejo'],[0xB7,1,'Túnica Kokiri'],[0xB7,2,'Túnica Goron'],[0xB7,4,'Túnica Zora'],[0xB7,16,'Botas Kokiri'],[0xB7,32,'Botas de hierro'],[0xB7,64,'Botas flotantes']];
 const UPGRADES=[['Carcaj',0,7,['Ninguno','30 flechas','40 flechas','50 flechas']],['Bolsa de bombas',3,7,['Ninguno','20 bombas','30 bombas','40 bombas']],['Fuerza',6,7,['Ninguno','Brazalete Goron','Guantes plateados','Guantes dorados']],['Buceo',9,7,['Ninguno','Escama plateada','Escama dorada']],['Cartera',12,3,['Niño (99)','Adulto (200)',"Gigante (500)","Magnate (999)"]],['Bolsa del tirachinas',14,7,['Ninguno','30 semillas','40 semillas','50 semillas']],['Capacidad de palos Deku',17,7,['Ninguno','10','20','30']],['Capacidad de nueces Deku',20,7,['Ninguno','20','30','40']]];
-const DUNGEON_NAMES=["Árbol Deku","Dodongo's Cavern","Panza de Jabu-Jabu","Templo del Bosque","Templo del Fuego","Templo del Agua","Templo del Espíritu","Templo de las Sombras","Fondo del Pozo","Caverna de Hielo","Torre de Ganon"];
-const SCENE_NAMES={0:'Árbol Deku',1:"Dodongo's Cavern",2:"Panza de Jabu-Jabu",3:'Templo del Bosque',4:'Templo del Fuego',5:'Templo del Agua',6:'Templo del Espíritu',7:'Templo de las Sombras',8:'Fondo del Pozo',9:'Caverna de Hielo',10:"Torre de Ganon",11:'Campo de entrenamiento Gerudo',12:"Escondite de los ladrones",13:"Interior del Castillo de Ganon",16:'Tienda de cofres del tesoro',17:"Guarida de Gohma",18:"Guarida del Rey Dodongo",19:"Guarida de Barinade",20:"Guarida de Phantom Ganon",21:"Guarida de Volvagia",22:"Guarida de Morpha",23:"Guarida de Twinrova",24:"Guarida de Bongo Bongo",25:"Guarida de Ganondorf",62:'Grutas',66:'Galería de tiro',67:'Templo del Tiempo',75:'Pista de bolos Bombchu',80:'Casa de las Skulltulas',81:'Campo de Hyrule',82:'Pueblo Kakariko',83:'Cementerio',84:"Río Zora",85:'Bosque Kokiri',86:'Pradera del Bosque Sagrado',87:'Lago Hylia',88:"Dominio Zora",89:"Fuente Zora",90:'Valle Gerudo',91:'Bosques Perdidos',92:'Coloso del Desierto',93:"Fortaleza Gerudo",94:'Desierto encantado',95:'Castillo de Hyrule',96:'Sendero de la Montaña de la Muerte',97:'Cráter de la Montaña de la Muerte',98:'Ciudad Goron',99:'Rancho Lon Lon',100:"Exterior del Castillo de Ganon"};
+const DUNGEON_NAMES=["Árbol Deku","Caverna Dodongo","Panza de Jabu-Jabu","Templo del Bosque","Templo del Fuego","Templo del Agua","Templo del Espíritu","Templo de las Sombras","Fondo del Pozo","Caverna de Hielo","Torre de Ganon"];
+const SCENE_NAMES={0:'Árbol Deku',1:"Caverna Dodongo",2:"Panza de Jabu-Jabu",3:'Templo del Bosque',4:'Templo del Fuego',5:'Templo del Agua',6:'Templo del Espíritu',7:'Templo de las Sombras',8:'Fondo del Pozo',9:'Caverna de Hielo',10:"Torre de Ganon",11:'Campo de entrenamiento Gerudo',12:"Escondite de los ladrones",13:"Interior del Castillo de Ganon",16:'Tienda de cofres del tesoro',17:"Guarida de Gohma",18:"Guarida del Rey Dodongo",19:"Guarida de Barinade",20:"Guarida de Phantom Ganon",21:"Guarida de Volvagia",22:"Guarida de Morpha",23:"Guarida de Twinrova",24:"Guarida de Bongo Bongo",25:"Guarida de Ganondorf",62:'Grutas',66:'Galería de tiro',67:'Templo del Tiempo',75:'Pista de bolos Bombchu',80:'Casa de las Skulltulas',81:'Campo de Hyrule',82:'Pueblo Kakariko',83:'Cementerio',84:"Río Zora",85:'Bosque Kokiri',86:'Pradera del Bosque Sagrado',87:'Lago Hylia',88:"Dominio Zora",89:"Fuente Zora",90:'Valle Gerudo',91:'Bosques Perdidos',92:'Coloso del Desierto',93:"Fortaleza Gerudo",94:'Desierto encantado',95:'Castillo de Hyrule',96:'Sendero de la Montaña de la Muerte',97:'Cráter de la Montaña de la Muerte',98:'Ciudad Goron',99:'Rancho Lon Lon',100:"Exterior del Castillo de Ganon"};
 
 
 // Story/event flags: gSaveContext.eventChkInf, one bit per event, 16 flags per word.
@@ -481,16 +481,16 @@ function storyPanel(root,mk,fset,rd,wr,redraw){
   const f=fset('Progreso de la historia: todos los indicadores de eventos documentados',
     'Los 145 indicadores de eventos proceden del código descompilado del propio juego (gSaveContext.eventChkInf). Están agrupados por zona e identificados con su número hexadecimal. Los nombres sin etiqueta están confirmados por los comentarios del proyecto de descompilación. Los que llevan la etiqueta <span class="guess">SUPOSICIÓN</span> son interpretaciones basadas en indicadores cercanos, el orden de los acontecimientos o pruebas parciales; no están confirmados y solo sirven como punto de partida. Esta sección únicamente activa indicadores de progreso, nunca elimina los que ya tienes.');
   const cb=(p,label,hex)=>{const {o,m}=evFlag(hex);const l=mk('label','xchk');const i=mk('input');i.type='checkbox';i.checked=(rd(o)&m)!==0;
-    i.onchange=()=>{wr(o, i.checked ? (rd(o)|m) : (rd(o)&~m));};const t=mk('span');t.innerHTML=label;l.append(i,t);p.appendNiño(l);return i;};
+    i.onchange=()=>{wr(o, i.checked ? (rd(o)|m) : (rd(o)&~m));};const t=mk('span');t.innerHTML=label;l.append(i,t);p.appendChild(l);return i;};
   const hero=mk('div','herofix');
-  hero.innerHTML='<b>Corrección: la puerta de la Espada Maestra vuelve a reproducir la cinemática de Sheik\u2019s cutscene</b><p class="help" style="margin:.3em 0 .6em">Sets flag <code>0x4F</code> plus the Templo del Tiempo entrance-cutscene flag <code>0xA7</code> \u2014 both confirmed by name in the game\u2019s own decompiled source.</p>';
+  hero.innerHTML='<b>Corrección: la puerta de la Espada Maestra vuelve a reproducir la cinemática de Sheik’s cutscene</b><p class="help" style="margin:.3em 0 .6em">Sets flag <code>0x4F</code> plus the Templo del Tiempo entrance-cutscene flag <code>0xA7</code> — both confirmed by name in the game’s own decompiled source.</p>';
   const btn=mk('button','qbtn','Marcar la secuencia de la Espada Maestra como vista');btn.type='button';
   btn.onclick=()=>{[0x4F,0xA7].forEach(h=>{const{o,m}=evFlag(h);wr(o,rd(o)|m);});redraw();};
   hero.appendChild(btn);f.appendChild(hero);
 
   STORY_FLAGS.forEach(({g,items})=>{
     const named = items.filter(x=>x[2]===2).length; const guessed = items.filter(x=>x[2]===1).length;
-    const det=mk('details'); det.appendNiño(mk('summary',0,`${g} <span class="cnt">(${items.length} indicadores: ${named} confirmados, ${guessed} estimados)</span>`));
+    const det=mk('details'); det.appendChild(mk('summary',0,`${g} <span class="cnt">(${items.length} flags — ${named} named, ${guessed} guessed)</span>`));
     const bar=mk('div','quickrow'); const allBtn=mk('button','maxbtn','Todo'),noneBtn=mk('button','maxbtn','Ninguno');
     allBtn.type=noneBtn.type='button'; bar.append(allBtn,noneBtn); det.appendChild(bar);
     const grid=mk('div','xgrid'); const boxes=[];
@@ -556,8 +556,8 @@ function buildExtras(root,card,dv,s){
 
   // --- Bit-flag blocks ---
   const bitBlock=(parent,title,off,n,rowBits)=>{
-    const box=mk('div','flagblk');const head=mk('div','flaghead');head.appendNiño(mk('span',0,title));
-    const all=mk('button','maxbtn','Todo'),none=mk('button','maxbtn','Ninguno');all.type=none.type='button';head.append(all,none);box.appendNiño(head);
+    const box=mk('div','flagblk');const head=mk('div','flaghead');head.appendChild(mk('span',0,title));
+    const all=mk('button','maxbtn','Todo'),none=mk('button','maxbtn','Ninguno');all.type=none.type='button';head.append(all,none);box.appendChild(head);
     const cells=[];
     for(let r=0;r<n*8;r+=rowBits){const row=mk('div','flagrow');row.appendChild(mk('em',0,String(r/rowBits)));
       for(let b=r;b<r+rowBits&&b<n*8;b++){const l=mk('label','tok bitc');const i=mk('input');i.type='checkbox';const o=off+(b>>3),m=1<<(b&7);i.checked=(rd(o)&m)!==0;l.classList.toggle('on',i.checked);l.title='bit '+b;
@@ -565,7 +565,7 @@ function buildExtras(root,card,dv,s){
       box.appendChild(row);}
     const setAll=v=>cells.forEach(i=>{if(i.checked!==v){i.checked=v;i.onchange();}});
     all.onclick=()=>setAll(true);none.onclick=()=>setAll(false);parent.appendChild(box);};
-  const details=(t,h)=>{const d=mk('details');d.appendNiño(mk('summary',0,t));if(h)d.appendNiño(mk('p','help',h));root.appendNiño(d);return d;};
+  const details=(t,h)=>{const d=mk('details');d.appendChild(mk('summary',0,t));if(h)d.appendChild(mk('p','help',h));root.appendChild(d);return d;};
 
   let d=details('Indicadores de historia y eventos (avanzado)','Bits de indicadores que el juego utiliza para el progreso de la historia, las conversaciones con personajes y las recompensas únicas. Los bits están numerados, no tienen nombre. Modifícalos solo si sabes para qué sirven o si vas a copiar un patrón de otra partida.');
   bitBlock(d,'Indicadores de eventos (14 palabras)',0xEEC,28,16);bitBlock(d,'Indicadores de obtención de objetos (4 palabras)',0xF08,8,16);bitBlock(d,'Tabla de información (30 palabras)',0xF10,60,16);
@@ -573,20 +573,20 @@ function buildExtras(root,card,dv,s){
   d=details('Indicadores por zona: cofres, interruptores y coleccionables (avanzado)','Elige una zona para abrir todos sus cofres, activar interruptores o marcar coleccionables y fragmentos de corazón como recogidos.');
   const ss=mk('select');for(let i=0;i<124;i++){const o=mk('option');o.value=i;o.textContent='0x'+i.toString(16).toUpperCase().padStart(2,'0')+' — '+(SCENE_NAMES[i]||'Zona '+i);ss.appendChild(o);}
   d.appendChild(ss);const sc=mk('div');d.appendChild(sc);
-  const drawScene=()=>{sc.innerHTML='';const base=0xEC+(+ss.value)*0x1C;[['Chests',0],['Switches',4],['Sala despejada',8],['Collectibles',12]].forEach(([t,o])=>bitBlock(sc,t,base+o,4,32));};
+  const drawScene=()=>{sc.innerHTML='';const base=0xEC+(+ss.value)*0x1C;[['Cofres',0],['Interruptores',4],['Sala despejada',8],['Coleccionables',12]].forEach(([t,o])=>bitBlock(sc,t,base+o,4,32));};
   ss.onchange=drawScene;ss.value=0x51;drawScene();
 
   d=details('Editor hexadecimal (todo lo demás)','Acceso directo a cada byte de este bloque de guardado. La suma de comprobación se recalcula al descargarlo.');
   const hp=mk('div');d.appendChild(hp);let page=0;
   const drawHex=()=>{hp.innerHTML='';const nav=mk('div','hexnav');const pv=mk('button','maxbtn','◀ Anterior'),nx=mk('button','maxbtn','Siguiente ▶');pv.type=nx.type='button';const lab=mk('span',0,'0x'+(page*256).toString(16).toUpperCase().padStart(4,'0')+' – 0x'+Math.min(page*256+255,0x14DB).toString(16).toUpperCase());nav.append(pv,lab,nx);hp.appendChild(nav);
     pv.onclick=()=>{if(page>0){page--;drawHex();}};nx.onclick=()=>{if((page+1)*256<0x14DC){page++;drawHex();}};
-    for(let r=0;r<16;r++){const a=page*256+r*16;if(a>=0x14DC)break;const row=mk('div','hexrow');row.appendNiño(mk('em',0,a.toString(16).toUpperCase().padStart(4,'0')));
+    for(let r=0;r<16;r++){const a=page*256+r*16;if(a>=0x14DC)break;const row=mk('div','hexrow');row.appendChild(mk('em',0,a.toString(16).toUpperCase().padStart(4,'0')));
       for(let c=0;c<16&&a+c<0x14DC;c++){const i=mk('input','hex2');i.maxLength=2;i.value=rd(a+c).toString(16).toUpperCase().padStart(2,'0');const o=a+c;i.oninput=()=>{const v=parseInt(i.value,16);if(!isNaN(v))wr(o,v);};row.appendChild(i);}
       hp.appendChild(row);}};
   drawHex();
 }
 
-// Sets a sensible "todo desbloqueado" loadout for one slot
+// Sets a sensible "everything unlocked" loadout for one slot
 function maxGear(dv,s){
   const w8=(o,v)=>dv.setUint8(s+o,v);
   FULL_INV.forEach((id,i)=>w8(0x8C+i,id));
@@ -606,7 +606,7 @@ function hudHtml(dv,s){
 }
 const DUNS=[
  {n:'Interior del Árbol Deku',sc:0,lair:17,c:'#3fae4f',e:'🌳',rl:"Esmeralda Kokiri",rb:[0xBE,4],gs:0,it:0,parts:['map','compass']},
- {n:"Dodongo's Cavern",sc:1,lair:18,c:'#d0472b',e:'🪨',rl:"Rubí Goron",rb:[0xBE,8],gs:1,it:1,parts:['map','compass']},
+ {n:"Caverna Dodongo",sc:1,lair:18,c:'#d0472b',e:'🪨',rl:"Rubí Goron",rb:[0xBE,8],gs:1,it:1,parts:['map','compass']},
  {n:"Panza de Jabu-Jabu",sc:2,lair:19,c:'#3b82c4',e:'🐟',rl:"Zafiro Zora",rb:[0xBE,16],gs:2,it:2,parts:['map','compass']},
  {n:'Templo del Bosque',sc:3,lair:20,c:'#2f9e4c',e:'🌲',rl:'Medallón del Bosque',rb:[0xBC,1],gs:3,it:3,parts:['map','compass','bk']},
  {n:'Templo del Fuego',sc:4,lair:21,c:'#e2552b',e:'🔥',rl:'Medallón del Fuego',rb:[0xBC,2],gs:4,it:4,parts:['map','compass','bk']},
@@ -637,7 +637,7 @@ function dungeonPanel(root,card,dv,s,mk,fset,rd,wr,q,redraw){
     d.parts.forEach(k=>{const [l,m]=bits[k],o=0xC0+d.it;comps.push([l,()=>(rd(o)&m)!==0,on=>wr(o,on?rd(o)|m:rd(o)&~m)]);});
     const got=comps.filter(c=>c[1]()).length,pct=comps.length?Math.round(got/comps.length*100):0;
     const box=mk('div','dun'+(pct===100?' done':''));box.style.setProperty('--dc',d.c);
-    box.innerHTML=`<div class="dhead"><span class="emb">${d.e}</span><div class="dname"><b>${d.n}</b><small>${d.rl||'Sin recompensa'}</small></div><div class="ring" style="--p:${pct}"><span>${pct}%</span></div></div>`;
+    box.innerHTML=`<div class="dhead"><span class="emb">${d.e}</span><div class="dname"><b>${d.n}</b><small>${d.rl||'No reward'}</small></div><div class="ring" style="--p:${pct}"><span>${pct}%</span></div></div>`;
     const chips=mk('div','chips');comps.forEach(c=>{const b=mk('button','pill'+(c[1]()?' on':''),c[0]);b.type='button';b.onclick=()=>{c[2](!c[1]());redraw();};chips.appendChild(b);});
     box.appendChild(chips);
     const btns=mk('div','dbtns');const go=mk('button','qbtn','Completar'),rs=mk('button','maxbtn','Restablecer');go.type=rs.type='button';
@@ -662,7 +662,7 @@ function render(){
     card.className = "card";
 
     const crcNote = slot.crc
-      ? `<span class="crcline ok">Suma de comprobación: ${slot.crc.name} — your file\'s checksum verified. It will be recalculated automatically when you download.</span>`
+      ? `<span class="crcline ok">Suma de comprobación: ${slot.crc.name}. Se verificó correctamente y se volverá a calcular automáticamente al guardar.</span>`
       : `<span class="crcline warn">La suma de comprobación no coincide. Es posible que el archivo ya esté dañado. De todos modos, se volverá a calcular al guardar.</span>`;
 
     card.innerHTML = `
@@ -671,29 +671,29 @@ function render(){
       <div class="hud" data-hud></div>
 
       <div class="quickrow">
-        <button type="button" class="qbtn" data-q="maxrupees">Máximo de rupias (999)</button>
-        <button type="button" class="qbtn" data-q="fullheal">Salud y magia al máximo</button>
-        <button type="button" class="qbtn" data-q="allskulls">Recoger las 100 Skulltulas doradas doradas</button>
+        <button type="button" class="qbtn" data-q="maxrupees">Max rupees (999)</button>
+        <button type="button" class="qbtn" data-q="fullheal">Full health &amp; magic</button>
+        <button type="button" class="qbtn" data-q="allskulls">Recoger las 100 Skulltulas doradas</button>
         <button type="button" class="qbtn" data-q="allkeys">Establecer todas las llaves pequeñas en 9</button>
-        <button type="button" class="qbtn" data-q="allquest">Desbloquear todos los objetos de aventura y canciones</button>
-        <button type="button" class="qbtn" data-q="maxgear">Maximizar todo el equipamiento y los objetos</button>
+        <button type="button" class="qbtn" data-q="allquest">Unlock all quest items &amp; songs</button>
+        <button type="button" class="qbtn" data-q="maxgear">Max out all gear &amp; items</button>
       </div>
 
       <div class="grid">
         <div><label>Nombre de la partida</label><input type="text" maxlength="8" data-f="name"></div>
         <div><label>Rupias</label><input type="number" min="0" max="999" data-f="rupees"></div>
         <div><label>Contenedores de corazón</label><input type="number" min="1" max="20" data-f="maxhearts"></div>
-        <div><label>Salud actual (corazones)</label><input type="number" min="0" max="20" step="0.25" data-f="curhealth"></div>
+        <div><label>Current health (hearts)</label><input type="number" min="0" max="20" step="0.25" data-f="curhealth"></div>
         <div><label>Medidor de magia</label>
           <select data-f="magicsize"><option value="0">Ninguno</option><option value="1">Simple</option><option value="2">Doble</option></select>
         </div>
-        <div><label>Magia actual</label><input type="number" min="0" max="96" data-f="magic"></div>
+        <div><label>Magic (current)</label><input type="number" min="0" max="96" data-f="magic"></div>
         <div><label>Palos Deku</label><input type="number" min="0" max="99" data-f="sticks"></div>
         <div><label>Nueces Deku</label><input type="number" min="0" max="99" data-f="nuts"></div>
-        <div><label>Bombaas</label><input type="number" min="0" max="99" data-f="bombs"></div>
+        <div><label>Bombas</label><input type="number" min="0" max="99" data-f="bombs"></div>
         <div><label>Flechas</label><input type="number" min="0" max="99" data-f="arrows"></div>
-        <div><label>Judías mágicas (en posesión)</label><input type="number" min="0" max="99" data-f="beans"></div>
-        <div><label>Fichas de Skulltula dorada (total)</label><input type="number" min="0" max="100" data-f="tokens"></div>
+        <div><label>Magic Beans (held)</label><input type="number" min="0" max="99" data-f="beans"></div>
+        <div><label>Gold Skulltula Tokens (total)</label><input type="number" min="0" max="100" data-f="tokens"></div>
       </div>
 
       <fieldset>
@@ -714,8 +714,8 @@ function render(){
       </fieldset>
 
       <fieldset>
-        <legend>Skulltulas doradas doradas por región</legend>
-        <p class="help">Toca un círculo para marcar o desmarcar una ficha. Círculo relleno = recogida. Consulta la nota sobre cómo se relacionan los bits con cada araña.</p>
+        <legend>Skulltulas doradas por región</legend>
+        <p class="help">Click a circle to toggle that token as collected. Filled = collected. See the note above the download button about how bits map to specific spiders.</p>
         ${SKULL_REGIONS.map((r,ri)=>`
           <div class="region">
             <div class="rhead"><span>${r.label}</span>
