@@ -81,7 +81,7 @@ class MainActivity : AppCompatActivity() {
         if (stillGranted) {
             openPickedFile(uri, persist = false)
         } else {
-            fileLabel.text = "No file open yet — tap \u201cOpen Save File\u201d"
+        fileLabel.text = "No hay ningún archivo abierto. Pulsa «Abrir archivo de guardado»."
         }
     }
 
